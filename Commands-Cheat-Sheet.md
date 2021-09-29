@@ -8,6 +8,7 @@
 | `grab`                           | 0     | Grab         | Grab an item from the current location.                                            |
 | `place`                          | 1     | Place        | Try to place an item at the current location.                                      |
 | `give`                           | 2     | Give         | Give an item to another robot at the current location.                             |
+| `install`                        | 2     | Install      | Install a device on a robot.                                                       |
 | `make`                           | 1     | Make         | Make an item.                                                                      |
 | `build`                          | 2     |              | Construct a new robot.                                                             |
 | `say`                            | 1     |              | Emit a message.                                                                    |
