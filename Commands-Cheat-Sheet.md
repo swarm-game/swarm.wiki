@@ -6,6 +6,8 @@
 | `move`                           | 0     | Move         | Move forward one step.                                                             |
 | `turn`                           | 1     | Turn         | Turn in some direction.                                                            |
 | `grab`                           | 0     | Grab         | Grab an item from the current location.                                            |
+| `scan`                           | 1     | Scan         | Scan a nearby cell.                                                                |
+| `upload`                         | 1     | Upload       | Upload knowledge to another robot (base for example).                              |
 | `place`                          | 1     | Place        | Try to place an item at the current location.                                      |
 | `give`                           | 2     | Give         | Give an item to another robot at the current location.                             |
 | `install`                        | 2     | Install      | Install a device on a robot.                                                       |
