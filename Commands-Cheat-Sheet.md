@@ -1,7 +1,7 @@
 | Syntax                           | Arity | Type                                | Capability   | Description                                                                        |
 |----------------------------------|-------|-------------------------------------|--------------|------------------------------------------------------------------------------------|
 | `wait`                           | 0     | `cmd ()`                            |              | Wait for one time step without doing anything.                                     |
-| `noop`                           | 0     | no type                             |              | Do nothing. This is different than 'Wait' in that it does not take up a time step. |
+| `noop`                           | 0     | `cmd ()`                            |              | Do nothing. This is different than 'Wait' in that it does not take up a time step. |
 | `selfdestruct`                   | 0     | `cmd ()`                            | Selfdestruct | Self-destruct.                                                                     |
 | `move`                           | 0     | `cmd ()`                            | Move         | Move forward one step.                                                             |
 | `turn`                           | 1     | `dir -> cmd ()`                     | Turn         | Turn in some direction.                                                            |
