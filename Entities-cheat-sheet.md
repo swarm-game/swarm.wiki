@@ -1,6 +1,6 @@
 | `?` | Name | Capabilities | Short description |
 |-----|------|--------------|-------------------|
-| `*` | [`detonator`](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet/_edit#detonator) | `selfdestruct` | Installed in built robots by default. |
+| `*` | [`detonator`](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#detonator) | `selfdestruct` | Installed in built robots by default. |
 
 # Entities
 
