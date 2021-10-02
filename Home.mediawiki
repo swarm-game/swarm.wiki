@@ -2,7 +2,7 @@ Welcome to the Swarm!
 
 There's not much here yet, but we hope it can become a place to collaboratively create documentation, show off cool robot programs, or whatever.  Feel free to add whatever you think makes sense!  It's a wiki, so don't ask for permission, just edit.
 
-* [[Frequently Asked Questions / Tips and Tricks]]
+* [[Frequently Asked Questions, Tips and Tricks]]
 * Cheat sheets
 ** [[Commands cheat sheet|Commands]]
 ** [[Capabilities cheat sheet|Capabilities]]
