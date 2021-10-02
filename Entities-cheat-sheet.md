@@ -1,13 +1,3 @@
-# :warning:  Work in progress :warning:
-## Please help to make the list complete
-
-- Data can be pulled from `data/entities.yaml`
-- Grep recipes in `data/recipes.yaml` for recipes that include the entity.
-
-| `?` | Name | Capabilities | Short description |
-|-----|------|--------------|-------------------|
-| `*` | [`detonator`](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#detonator) | `selfdestruct` | Installed in built robots by default. |
-
 # Entities
 
 ## tree
