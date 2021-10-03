@@ -15,7 +15,7 @@ This is a quick-overview table of entities - **click the [name](https://github.c
 |`@`|[boulder](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#boulder)| | Unwalkable | :negative_squared_cross_mark:  |
 |`^`|[mountain](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#mountain)| |  Unwalkable | :negative_squared_cross_mark: |
 |`C`|[copper ore](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#copper-ore)| | |:heavy_check_mark: |
-|`|`|[copper wire](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#copper-wire)| | |:heavy_check_mark: |
+| `\|` |[copper wire](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#copper-wire)| | |:heavy_check_mark: |
 |`8`|[strange loop](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#strange-loop)| Recursion | |:heavy_check_mark: |
 |`I`|[copper pipe](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#copper-pipe)| | |:heavy_check_mark: |
 |`#`|[furnace](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#furnace)| | | :heavy_check_mark: |
