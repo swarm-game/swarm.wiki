@@ -12,7 +12,7 @@
 | `give`                           | `string -> string -> cmd ()`         | Give         | Give an item to another robot at the current location.                             |
 | `install`                        | `string -> string -> cmd ()`         | Install      | Install a device on a robot.                                                       |
 | `make`                           | `string -> cmd ()`                   | Make         | Make an item.                                                                      |
-| `build`                          | `∀ a. string -> cmd a -> cmd string` |              | Construct a new robot.                                                             |
+| `build`                          | `∀ a. string -> cmd a -> cmd string` | Build        | Construct a new robot.                                                             |
 | `say`                            | `string -> cmd ()`                   |              | Emit a message.                                                                    |
 | `view`                           | `string -> cmd ()`                   |              | View a certain robot.                                                              |
 | `appear`                         | `string -> cmd ()`                   | Appear       | Set what characters are used for display.                                          |
