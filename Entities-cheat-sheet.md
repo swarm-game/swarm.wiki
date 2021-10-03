@@ -1,5 +1,49 @@
 # Entities
 
+This is a quick-overview table of entities - **click the [name](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#tree) for detailed description**.
+
+*) As a note, most entities have the Portable property, so we show it in a separate column.
+
+| ? |Name|Capabilities|Properties*|Portable|
+|:-:|----|------------|-----------|:------:|
+|`T`|[tree](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#tree)| | Growable | :heavy_check_mark: |
+|`y`|[branch](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#branch)| | | :heavy_check_mark: |
+|`l`|[log](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#log)| | | :heavy_check_mark: |
+|`w`|[board](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#board)| | |:heavy_check_mark: |
+|`π`|[workbench](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#workbench)|Make| |:heavy_check_mark: |
+|`o`|[rock](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#rock)| |  |:heavy_check_mark: |
+|`@`|[boulder](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#boulder)| | Unwalkable | :negative_squared_cross_mark:  |
+|`^`|[mountain](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#mountain)| |  Unwalkable | :negative_squared_cross_mark: |
+|`C`|[copper ore](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#copper-ore)| | |:heavy_check_mark: |
+|`|`|[copper wire](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#copper-wire)| | |:heavy_check_mark: |
+|`8`|[strange loop](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#strange-loop)| Recursion | |:heavy_check_mark: |
+|`I`|[copper pipe](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#copper-pipe)| | |:heavy_check_mark: |
+|`#`|[furnace](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#furnace)| | | :heavy_check_mark: |
+|`M`|[motor](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#motor)| | | :heavy_check_mark: |
+|`*`|[flower](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#flower)| | Growable | :heavy_check_mark: |
+|`λ`|[lambda](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#lambda)| Lambda |  Growable | :heavy_check_mark: |
+|`C`|[curry](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#curry)| | |:heavy_check_mark: |
+|` `|[water](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#water)| | Growable, Liquid |:heavy_check_mark: |
+|`~`|[wavy water](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#wavy-water)| | Growable, Liquid |:heavy_check_mark: |
+|`B`|[boat](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#boat)| Float | |:heavy_check_mark: |
+|`0`|[bit (0)](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#bit-0)| | Growable |:heavy_check_mark: |
+|`1`|[bit (1)](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#bit-1)| | Growable |:heavy_check_mark: |
+|`!`|[drill bit](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#drill-bit)| | |:heavy_check_mark: |
+|`□`|[box](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#box)| | |:heavy_check_mark: |
+|`*`|[gear](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#gear)| | |:heavy_check_mark: |
+|`C`|[counter](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#counter)| | |:heavy_check_mark: |
+|`L`|[Linux](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#linux)| | |:heavy_check_mark: |
+|`%`|[treads](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#treads)| Move, Turn | |:heavy_check_mark: |
+|`<`|[grabber](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#grabber)| Grab, Give, Place, Install | |:heavy_check_mark: |
+|`#`|[solar panel](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#solar-panel)| | |:heavy_check_mark: |
+|`!`|[drill](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#drill)| | |:heavy_check_mark: |
+|`3`|[3D printer](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#3d-printer)| Build | |:heavy_check_mark: |
+|`D`|[dictionary](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#dictionary)| Env | |:heavy_check_mark: |
+|`y`|[branch predictor](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#branch-predictor)| Cond | |:heavy_check_mark: |
+|`*`|[detonator](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#detonator)| Selfdestruct | |:heavy_check_mark: |
+|`O`|[life support system](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#life-support-system)| | |:heavy_check_mark: |
+|`$`|[scanner](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#scanner)| Scan, Sensefront | |:heavy_check_mark: |
+
 ## tree
 
   - Char: `T`
