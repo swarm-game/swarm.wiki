@@ -1,7 +1,7 @@
 | Syntax                           | Type                                 | Capability   | Description                                                                        |
 |----------------------------------|--------------------------------------|--------------|------------------------------------------------------------------------------------|
-| `wait`                           | `cmd ()`                             |              | Wait for one time step without doing anything.                                     |
-| `noop`                           | `cmd ()`                             |              | Do nothing. This is different than 'Wait' in that it does not take up a time step. |
+| `wait`                           | `int -> cmd ()`                      |              | Wait for some number of time steps without doing anything.                         |
+| `noop`                           | `cmd ()`                             |              | Do nothing. This is different than 'Wait' in that it does not take up a time step.  |
 | `selfdestruct`                   | `cmd ()`                             | Selfdestruct | Self-destruct.                                                                     |
 | `move`                           | `cmd ()`                             | Move         | Move forward one step.                                                             |
 | `turn`                           | `dir -> cmd ()`                      | Turn         | Turn in some direction.                                                            |
