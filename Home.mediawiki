@@ -10,3 +10,4 @@ To be notified of edits to the wiki, you can subscribe to https://github.com/byo
 ** [[Capabilities cheat sheet|Capabilities]]
 ** [[Entities cheat sheet|Entities]]
 * [[Example scripts]]
+* [[Screencasts]]
