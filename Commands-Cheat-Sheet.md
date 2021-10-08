@@ -24,7 +24,7 @@
 | `random`                         | `int -> cmd int`                     | Random       | Get a uniformly random integer.                                                    |
 | `run`                            | `string -> cmd ()`                   |              | Run a program loaded from a file.                                                  |
 | `not`                            | `bool -> bool`                       |              | Logical negation.                                                                  |
-| `==`, `/=`, `<=`, `>=`, `<`, `>` | `bool -> bool -> bool`               | Compare      | Binary comparison operators.                                                       |
+| `==`, `!=`, `<=`, `>=`, `<`, `>` | `bool -> bool -> bool`               | Compare      | Binary comparison operators.                                                       |
 | `-`                              | `int -> int -> int`                  | Arith        | Arithmetic negation.                                                               |
 | `^`, `*`, `/`, `+`, `-`          | `int -> int -> int`                  | Arith        | Binary arithmetic operators.                                                       |
 | `if`                             | `∀ a. bool -> a -> a -> a`           | Cond         | If-expressions.                                                                    |
