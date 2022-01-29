@@ -13,7 +13,7 @@ This is a quick-overview table of entities - **click the [name](https://github.c
 |`π`|[workbench](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#workbench)|Make| |:heavy_check_mark: |
 |`o`|[rock](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#rock)| |  |:heavy_check_mark: |
 |`@`|[boulder](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#boulder)| | Unwalkable | :negative_squared_cross_mark:  |
-|`^`|[mountain](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#mountain)| |  Unwalkable | :negative_squared_cross_mark: |
+|`A`|[mountain](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#mountain)| |  Unwalkable | :negative_squared_cross_mark: |
 |`C`|[copper ore](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#copper-ore)| | |:heavy_check_mark: |
 | `\|` |[copper wire](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#copper-wire)| | |:heavy_check_mark: |
 |`8`|[strange loop](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#strange-loop)| Recursion | |:heavy_check_mark: |
