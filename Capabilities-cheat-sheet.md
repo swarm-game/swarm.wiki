@@ -3,5 +3,5 @@
 
 | Capability | Install | Available commands | Short description |
 |:-----------|:--------|:-------------------|:------------------|
-| `selfdestruct` | [`detonator`](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet/_edit#detonator) | `selfdestruct` | Explosive robots use to remove themselves (by default installed on built robots). |
-| `move` |
+| `selfdestruct` | [`detonator`](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#detonator) | `selfdestruct` | Explosive robots use to remove themselves (by default installed on built robots). |
+| `move` | [treads](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#treads) |
