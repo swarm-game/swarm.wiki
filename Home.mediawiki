@@ -9,5 +9,6 @@ To be notified of edits to the wiki, you can subscribe to https://github.com/byo
 ** [[Commands cheat sheet|Commands]]
 ** [[Capabilities cheat sheet|Capabilities]]
 ** [[Entities cheat sheet|Entities]]
+** [[Recipes cheat sheet|Recipes]]
 * [[Example scripts]]
 * [[Screencasts]]
