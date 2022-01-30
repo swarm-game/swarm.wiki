@@ -9,6 +9,7 @@ This is a quick-overview table of entities - **click the [name](https://github.c
 |`T`|[tree](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#tree)| | Growable | :heavy_check_mark: |
 |`y`|[branch](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#branch)| | | :heavy_check_mark: |
 |`l`|[log](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#log)| | | :heavy_check_mark: |
+|`l`|[logger](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#logger)|Log| |:heavy_check_mark: |
 |`w`|[board](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#board)| | |:heavy_check_mark: |
 |`π`|[workbench](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#workbench)|Make| |:heavy_check_mark: |
 |`o`|[rock](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#rock)| |  |:heavy_check_mark: |
