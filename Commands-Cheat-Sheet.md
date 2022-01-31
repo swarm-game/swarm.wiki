@@ -14,7 +14,7 @@
 |`make`|`string -> cmd ()`|Make|Make an item.|
 |`build`|`∀ a. string -> cmd a -> cmd string`|Build|Construct a new robot.|
 |`say`|`string -> cmd ()`|None|Emit a message.|
-|`log`|`string -> cmd ()`|None?|Log the string passed to `log` in the [logger]()
+|`log`|`string -> cmd ()`|None?|Log the string passed to `log` in the [logger](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#logger)
 |`view`|`string -> cmd ()`|None|View a certain robot.|
 |`appear`|`string -> cmd ()`|Appear|Set what characters are used for display.|
 |`create`|`string -> cmd ()`|Create|Create an entity (non-robot) out of thin air. Only available in creative mode.|
