@@ -69,6 +69,14 @@ A branch cut from a tree. It's as if the tree had to make a decision and was exp
 
 A wooden log, obtained by harvesting a tree and cutting off its branches.
 
+## logger
+
+  - Char: `l`
+  - Properties: Portable
+  - Capabilities: Log
+
+A logger, capable of storing errors, exceptions and output from the `log` command.
+
 ## board
 
   - Char: `w`
