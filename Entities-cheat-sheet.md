@@ -117,7 +117,7 @@ A rock.
 
 ## mountain
 
-  - Char: `∧`
+  - Char: `A`
   - Properties: Unwalkable
   - Capabilities: None
 
