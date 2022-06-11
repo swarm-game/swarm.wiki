@@ -12,3 +12,4 @@ To be notified of edits to the wiki, you can subscribe to https://github.com/byo
 ** [[Recipes cheat sheet|Recipes]]
 * [[Example scripts]]
 * [[Screencasts]]
+* [[Speedrunning]]
