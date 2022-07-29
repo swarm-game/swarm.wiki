@@ -13,3 +13,4 @@ To be notified of edits to the wiki, you can subscribe to https://github.com/byo
 * [[Example scripts]]
 * [[Screencasts]]
 * [[Speedrunning]]
+* [[Authoring scenarios]]
