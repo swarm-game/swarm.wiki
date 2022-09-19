@@ -1,27 +1,36 @@
-Hopefully Swarm speedruns will become a thing!  Here are some ideas and guidelines for how it might work.
+Ready to prove you're the fastest robot swarm wrangler in the west?  Try Swarm speedrunning!
 
 # Uploading/hosting
 
-Speedruns can easily be recorded and uploaded via [asciinema](https://asciinema.org/) .
+We recommend recording and hosting speedruns via [asciinema](https://asciinema.org/) .
 
-# Timing
+# Categories
 
-How should Swarm speedruns be timed?  There are a few options:
+Swarm speedruns come in several distinct flavors.  The first distinction has to do with what is being measured: 
 
-- A speedrun could be judged on the *number of game ticks* taken.  However, this creates a strange incentive to make the game run *slowly* so that you can type a lot per game tick.  That sounds boring!
-- A speedrun could just be judged on the elapsed wall clock time.  In that case managing the game tick speed would be part of the challenge.  However, the problem is that this could privilege people with faster computers which can keep up with a faster tick speed.
-- Perhaps a happy medium is to simply specify a standard ticks/second rate (32, perhaps?), insist that all speedruns must stick to that rate, and then measure the elapsed wall clock time.
+- **Best time**: The elapsed wall-clock time is measured from the start of the scenario to achieving the objective.
+    - Note: speedruns in this category should not adjust the game speed, since that would privilege runners with beefier computers that can simulate more game ticks per second.  The speed must remain at the default 16 ticks/second for the entire run.
+- **Best ticks**: The elapsed game ticks are measured from the start of the scenario to achieving the objective.
+    - Adjusting the game speed is allowed.  Speed it up to save time (or slow it down so you can type a lot without wasting ticks!).
 
-# Objectives
+Swarm automatically uses both the above metrics and keeps track of your personal best for a given scenario.
 
-For now there are not too many options for interesting goals; there should be more in the future.
+For scenarios that take place in a procedurally generated world, there are also two categories to do with how the seed is chosen:
 
-- Resource: race to obtain a certain number of a specific resource (e.g. get 1000 iron ore; make some curry; etc.).
-- 100%: obtain at least 1 of every possible entity.
+- Random seed: start from a new, random seed every time.  
+    - Using a predefined library of general-purpose definitions is allowed (it would be too tedious/boring to retype definitions every time).   
+    - This type of speedrun emphasizes developing a good library of general-purpose tools and then reacting to the given world quickly and effectively.
+- Set seed: start from a specific, chosen seed, perhaps one that has many resources close to the base etc.
+    - Presumably, this category is about crafting a specific program which carries out all the steps automatically, and making that program as efficient as possible.
 
-Specific goals can be encapsulated in scenario files.
+The categories described above are orthogonal, giving four main categories in total, e.g. best time/random seed, or best ticks/set seed, etc.
 
-# Speedrun types
+# Scenarios
 
-- Random seed: start from a new, random seed every time.  Using a predefined library of general-purpose definitions is fine (it seems too tedious/boring to require retyping definitions every time).  This type of speedrun is about developing a good library of general-purpose tools and then reacting to the given world quickly and effectively.
-- Set seed: start from a specific, chosen seed, perhaps one that has many resources close to the base etc.  Presumably, this category is about crafting a specific program which carries out all the steps automatically, and making that program as efficient as possible.
+Some default speedrun scenarios can be found in the New Game menu, under Speedruns.  Post recordings of your best times here!  Also, feel free to propose new scenarios, either by describing it here or via a pull request.
+
+## Curry
+
+## Forester
+
+## Mithril
