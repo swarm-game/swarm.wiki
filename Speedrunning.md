@@ -25,6 +25,18 @@ For scenarios that take place in a procedurally generated world, there are also 
 
 The categories described above are orthogonal, giving four main categories in total, e.g. best time/random seed, or best ticks/set seed, etc.
 
+# Tips
+
+- To load a specific scenario without going through the menu, use the `--scenario` (`-c`) flag.
+- To run a specific program immediately when loading a scenario, use the `--run` flag with a file containing Swarm code.
+- To use a specific seed value (for set seed runs), use the `--seed` (`-s`) flag.
+
+For example, to run the code in `curry.sw` on the curry challenge with seed 100, use
+
+```
+swarm -c Speedruns/curry -s 100 --run curry.sw
+```
+
 # Scenarios
 
 Some default speedrun scenarios can be found in the New Game menu, under Speedruns.  Post recordings of your best times here!  Also, feel free to propose new scenarios, either by describing it here or via a pull request.
