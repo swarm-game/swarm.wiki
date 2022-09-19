@@ -18,7 +18,7 @@ Swarm automatically uses both the above metrics and keeps track of your personal
 For scenarios that take place in a procedurally generated world, there are also two categories to do with how the seed is chosen:
 
 - **Random seed**: start from a new, random seed every time.  
-    - Using a predefined library of general-purpose definitions is allowed (it would be too tedious/boring to retype definitions every time).   
+    - Using a predefined library of general-purpose definitions is allowed (it would be too tedious/boring to retype definitions every time). Sharing your definitions publicly is encouraged but not required.  
     - This type of speedrun emphasizes developing a good library of general-purpose tools and then reacting to the given world quickly and effectively.
 - **Set seed**: start from a specific, chosen seed, perhaps one that has many resources close to the base etc.
     - Presumably, this category is about crafting a specific program which carries out all the steps automatically, and making that program as efficient as possible.
