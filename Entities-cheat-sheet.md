@@ -1,3 +1,5 @@
+Ideally, this page could be auto-generated; see https://github.com/swarm-game/swarm/issues/344 .
+
 # Entities
 
 This is a quick-overview table of entities - **click the [name](https://github.com/byorgey/swarm/wiki/Entities-cheat-sheet#tree) for detailed description**.
