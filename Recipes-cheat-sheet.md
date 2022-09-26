@@ -1,3 +1,5 @@
+Ideally, this page could be auto-generated; see https://github.com/swarm-game/swarm/issues/344 .
+
 ## Work in Progress
 
 Please help complete this table (data taken from data/recipes.yaml)
