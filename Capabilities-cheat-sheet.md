@@ -1,3 +1,5 @@
+Ideally, this page could be auto-generated; see https://github.com/swarm-game/swarm/issues/344 .
+
 # :warning:  Work in progress :warning:
 ## Please help to make the list complete
 
