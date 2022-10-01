@@ -1,6 +1,6 @@
 ## Why do the colors not show properly for me?
 
-If you only see [basic colors](https://en.wikipedia.org/wiki/ANSI_escape_code#3-bit_and_4-bit), you probably have the `TERM` environment variable set to the default `xterm`:
+If you only see [basic colors](https://en.wikipedia.org/wiki/ANSI_escape_code#3-bit_and_4-bit) on the map, you probably have the `TERM` environment variable set to the default `xterm`:
 ```bash
 echo $TERM  # prints "xterm"
 ```
