@@ -21,7 +21,7 @@ if b { turn back } { move }
 ```
 If you find yourself doing this a lot, you can even make a custom version of `if` which takes a `cmd bool` instead of a `bool`:
 ```
-def ifC : forall a. cmd bool -> cmd a -> cmd a -> cmd a 
+def ifC : cmd bool -> cmd a -> cmd a -> cmd a 
   = \test. \then. \else.
     b <- test;
     if b then else
