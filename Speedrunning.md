@@ -28,7 +28,7 @@ The categories described above are orthogonal, giving four main categories in to
 # Tips
 
 - To load a specific scenario without going through the menu, use the `--scenario` (`-c`) flag.
-- To run a specific program immediately when loading a scenario, use the `--run` flag with a file containing Swarm code.
+- To run a specific program immediately when loading a scenario (such as a file containing custom definitions), use the `--run` flag with a file containing Swarm code.
 - To use a specific seed value (for set seed runs), use the `--seed` (`-s`) flag.
 
 For example, to run the code in `curry.sw` on the curry challenge with seed 100, use
@@ -36,6 +36,14 @@ For example, to run the code in `curry.sw` on the curry challenge with seed 100,
 ```
 swarm -c Speedruns/curry -s 100 --run curry.sw
 ```
+
+To record a run with `asciinema` you could, for example, do something like
+
+```
+asciinema rec -c 'swarm -c Speedruns/curry -s 100 --run curry.sw' --overwrite curry.cast
+```
+
+If you have a good run, you can then upload it with `asciinema upload curry.cast`.
 
 # Scenarios
 
