@@ -43,9 +43,9 @@ Some default speedrun scenarios can be found in the New Game menu, under Speedru
 
 ## Curry
 
-* best time/random seed in 1:32 by Brent Yorgey
+* best time/random seed in 1:15 by Brent Yorgey
 
-    [![asciicast](https://asciinema.org/a/525260.svg)](https://asciinema.org/a/525260)
+    [![asciicast](https://asciinema.org/a/525351.svg)](https://asciinema.org/a/525351)
 
 ## Forester
 
