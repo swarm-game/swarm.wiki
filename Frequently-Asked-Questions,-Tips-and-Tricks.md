@@ -32,3 +32,6 @@ Now you can write
 ifC blocked { turn back } { move }
 ```
   
+## Why can't I `run "somefile.sw"; f` where `f` is defined in `somefile.sw`?
+
+No good reason, this is a [known issue](https://github.com/swarm-game/swarm/issues/495) and will be fixed at some point! For now, you simply have to `run "somefile.sw"` first, then run `f` as a separate REPL input.
