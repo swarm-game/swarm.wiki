@@ -47,7 +47,7 @@ If you have a good run, you can then upload it with `asciinema upload curry.cast
 
 # Scenarios
 
-Some default speedrun scenarios can be found in the New Game menu, under Speedruns.  Post recordings of your best times here!  Also, feel free to propose new scenarios, either by describing it here or via a pull request.
+Some default speedrun scenarios can be found in the New Game menu, under Speedruns.  Post recordings of your best times here!  Also, feel free to propose new scenarios, either by describing them here or via a pull request (see the [scenario authoring guide](https://github.com/swarm-game/swarm/tree/main/data/scenarios#readme) for help on creating your own speedrun scenario).
 
 ## Curry
 
