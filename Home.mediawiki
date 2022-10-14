@@ -2,7 +2,7 @@ Welcome to the Swarm!
 
 This wiki is a place to collaboratively create documentation, show off cool robot programs, screencasts, speedruns, or whatever.  Feel free to add whatever you think makes sense!  It's a wiki, so don't ask for permission, just edit.
 
-To be notified of edits to the wiki, you can subscribe to https://github.com/byorgey/swarm/wiki.atom in your favorite feed reader. 
+To be notified of edits to the wiki, you can subscribe to https://github.com/swarm-game/swarm/wiki.atom in your favorite feed reader. 
 
 * [[Frequently Asked Questions, Tips and Tricks]]
 * Cheat sheets
