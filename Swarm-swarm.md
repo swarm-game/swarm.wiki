@@ -7,4 +7,12 @@ The first Swarm swarm (collaborative, virtual Swarm hackathon) will take place o
 Ideas / Projects
 ================
 
-Feel free to add something below with some potential projects you want to work on during the time.
+Feel free to add something below with some potential projects you want/plan to work on during the time, calls for collaboration, etc.
+
+Brent Yorgey
+------------
+
+I would be happy to spend a bunch of time mentoring new contributors and reviewing PRs.  Beyond that, I have a few main projects I might work on:
+- https://github.com/swarm-game/swarm/issues/495 (import)
+- Annotating the AST with types to allow us to properly fix https://github.com/swarm-game/swarm/issues/681 and open the door to future features.
+- I might also try to lay down a few more [speedruns](https://github.com/swarm-game/swarm/wiki/Speedrunning). =)
