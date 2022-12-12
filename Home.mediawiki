@@ -5,6 +5,7 @@ This wiki is a place to collaboratively create documentation, show off cool robo
 To be notified of edits to the wiki, you can subscribe to https://github.com/swarm-game/swarm/wiki.atom in your favorite feed reader. 
 
 * [[Frequently Asked Questions, Tips and Tricks]]
+* First [[Swarm swarm]] (collaborative Swarm hackathon) on Wednesday, December 14!
 * Cheat sheets
 ** [[Commands cheat sheet|Commands]]
 ** [[Capabilities cheat sheet|Capabilities]]
