@@ -24,7 +24,7 @@ Rather, progress may look more like a Queen Bee moving on from her old hive to s
 
 The [pseudo-graphics](https://en.wikipedia.org/wiki/Semigraphics) of the [TUI](https://en.wikipedia.org/wiki/Text-based_user_interface) have an appealing aesthetic to many. It also serves as a [liberating constraint](https://wiki.c2.com/?LiberatingConstraint) in the game design.
 
-However, it does make some things harder/less appealing. there are some things we could compensate from the confining nature of the TUI.
+However, it does make some things harder/less appealing. There are a few ways that we could compensate for the confining nature of the TUI:
 ### Temporal dimension
 Movement and animation (generally, dynamism) can be Swarm's strength that makes up for graphical shortcomings.
 
