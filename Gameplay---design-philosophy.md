@@ -26,7 +26,7 @@ The [pseudo-graphics](https://en.wikipedia.org/wiki/Semigraphics) of the [TUI](h
 
 However, it does make some things harder/less appealing. there are some things we could compensate from the confining nature of the TUI.
 ### Temporal dimension
-Movement animation (generally, dynamism)
+Movement and animation (generally, dynamism) can be Swarm's strength that makes up for graphical shortcomings.
 
 ### Spatial scale
 The resolution may be low, but the scale of maps could be made very large.
