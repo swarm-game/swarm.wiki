@@ -15,3 +15,6 @@ To be notified of edits to the wiki, you can subscribe to https://github.com/swa
 * [[Screencasts]]
 * [[Speedrunning]]
 * The first [[Swarm swarm]] (collaborative Swarm hackathon) happened on Wednesday, December 14, 2022.
+* Info for developers
+** [[Gameplay and design philosophy]]
+** [[Inspiration and Prior Art]]
