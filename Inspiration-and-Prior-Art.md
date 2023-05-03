@@ -1,4 +1,20 @@
-Developers of Swarm are acquainted with the following games:
+# Related/similar games
+
+## Joy of Programming
+
+> Came across [Joy of Programming](https://store.steampowered.com/app/2216770/JOY_OF_PROGRAMMING__Software_Engineering_Simulator) created by a > C.S. professor (Prof. Scherer) in [this Reddit post](https://www.reddit.com/r/Python/comments/11l0a09/a_programming_game_where_you_use_python_to/).
+>
+> It is Python-based and entails solving 3D puzzles.
+>
+> @kostmo
+
+## Quadrilateral Cowboy
+
+> [Quadrilateral Cowboy](https://en.wikipedia.org/wiki/Quadrilateral_Cowboy) is another 3D game, [mentioned](https://www.reddit.com/r/Python/comments/11l0a09/comment/jbdeyd6/?utm_source=reddit&utm_medium=web2x&context=3) in the same [Reddit post](https://www.reddit.com/r/Python/comments/11l0a09/a_programming_game_where_you_use_python_to/).
+>
+> @kostmo
+
+# Games that have served as inspiration
 
 ## Karel the Robot
 https://en.wikipedia.org/wiki/Karel_(programming_language)
