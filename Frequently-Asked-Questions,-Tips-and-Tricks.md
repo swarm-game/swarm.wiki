@@ -12,6 +12,8 @@ echo 'export TERM=xterm-256color' >> ~/.bashrc
 ```
 This setting improves the output of many terminal applications, so you likely have this set already. :wink: 
 
+You may also want to try a different terminal application for playing Swarm.  See [[Terminal settings]] for recommendations.
+
 ## How can I use a `cmd bool` in an `if`?
 
 If you try to directly use a `cmd bool` (such as `blocked`) in an `if`, it doesn't work: you'll get an error like `Can't unify bool and cmd bool`.  You have to first bind the output of the `cmd bool` to a variable, then test that, like so:
