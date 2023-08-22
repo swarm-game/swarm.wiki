@@ -12,8 +12,10 @@ To be notified of edits to the wiki, you can subscribe to https://github.com/swa
 ** [[Entities cheat sheet|Entities]]
 ** [[Recipes cheat sheet|Recipes]]
 * [[Example scripts]]
-* [[Screencasts]]
-* [[Speedrunning]]
+* Community & competition
+** [[Screencasts]]
+** [[Speedrunning]]
+** [[Code golf]]
 * The first [[Swarm swarm]] (collaborative Swarm hackathon) happened on Wednesday, December 14, 2022.
 * Info for developers
 ** [[Gameplay and design philosophy]]
