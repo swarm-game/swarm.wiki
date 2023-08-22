@@ -1,4 +1,4 @@
-Ready to prove you're the fastest robot swarm wrangler in the west?  Try Swarm speedrunning!
+Ready to prove you're the fastest robot swarm wrangler in the west?  Try Swarm speedrunning!  (If you want to prove you're the cleverest rather than the fastest, try [[Code golf]]!)
 
 # Uploading/hosting
 
@@ -27,20 +27,20 @@ The categories described above are orthogonal, giving four main categories in to
 
 # Tips
 
-- To load a specific scenario without going through the menu, use the `--scenario` (`-c`) flag.
+- To load a specific scenario without going through the menu, use the `--scenario` (`-i`) flag.
 - To run a specific program immediately when loading a scenario (such as a file containing custom definitions), use the `--run` flag with a file containing Swarm code.
 - To use a specific seed value (for set seed runs), use the `--seed` (`-s`) flag.
 
 For example, to run the code in `curry.sw` on the curry challenge with seed 100, use
 
 ```
-swarm -c Speedruns/curry -s 100 --run curry.sw
+swarm -i Speedruns/curry -s 100 --run curry.sw
 ```
 
 To record a run with `asciinema` you could, for example, do something like
 
 ```
-asciinema rec -c 'swarm -c Speedruns/curry -s 100 --run curry.sw' --overwrite curry.cast
+asciinema rec -c 'swarm -i Speedruns/curry -s 100 --run curry.sw' --overwrite curry.cast
 ```
 
 If you have a good run, you can then upload it with `asciinema upload curry.cast`.
