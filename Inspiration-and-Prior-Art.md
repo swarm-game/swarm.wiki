@@ -14,6 +14,10 @@
 >
 > @kostmo
 
+## Screeps: World
+https://store.steampowered.com/app/464350/Screeps_World/
+Mentioned [here](https://www.reddit.com/r/haskell/comments/pucika/comment/he21gx8/?utm_source=share&utm_medium=web2x&context=3)
+
 # Games that have served as inspiration
 
 ## Karel the Robot
