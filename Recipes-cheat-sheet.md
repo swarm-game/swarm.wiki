@@ -2,9 +2,7 @@
 
 This generated graph shows how hard it is to obtain entities by crafting:
 
-
-
-|![recipes](https://github.com/swarm-game/swarm/assets/533859/77132377-d4ab-4349-b9fa-6d99fde1dc16)|
+|![recipes](https://github.com/swarm-game/swarm/assets/533859/7aabfc05-25d8-48de-98d0-18011bd8137b)|
 |-|
 
 You can regenerate it with this command:
