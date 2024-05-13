@@ -12,6 +12,13 @@ To help with organization and enforce modularity, the codebase is first broken i
 
 ## `swarm-util`
 
+The [`swarm-util`](https://github.com/swarm-game/swarm/tree/main/src/swarm-util) sublibrary contains various miscellaneous utilities which are used throughout the Swarm codebase.
+
+- [`Control.Carrier.Accum.FixedStrict`](https://github.com/swarm-game/swarm/blob/main/src/swarm-util/Control/Carrier/Accum/FixedStrict.hs): this is a vendored version of `Control.Carrier.Accum.Strict` from the [fused-effects](https://hackage.haskell.org/package/fused%2Deffects) library that works around a [bug](https://github.com/fused-effects/fused-effects/issues/449).
+- [`Data.BoolExpr.Simplify`](https://github.com/swarm-game/swarm/blob/main/src/swarm-util/Data/BoolExpr/Simplify.hs): some additional functionality on top of the [`boolexpr`](https://hackage.haskell.org/package/boolexpr) library.
+- [`Swarm.Util`](https://github.com/swarm-game/swarm/blob/main/src/swarm-util/Swarm/Util.hs): a collection of useful generic functions which are not specific to Swarm but not found elsewhere.
+- [`Swarm.Util.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-util/Swarm/Util): various more specialized utilities. 
+
 ## `swarm-lang`
 
 ## `swarm-scenario`
