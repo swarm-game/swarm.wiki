@@ -21,6 +21,34 @@ The [`swarm-util`](https://github.com/swarm-game/swarm/tree/main/src/swarm-util)
 
 ## `swarm-lang`
 
+The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/Swarm) library contains definitions and tools for working with the Swarm programming language.
+
+- Syntax
+  - `Types`
+  - `Direction`
+  - [`Swarm.Language.Syntax`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Syntax.hs)
+- Parsing
+  - `Parser`
+  - `Parser.*`
+  - `Key`
+- Checking
+  - `Context`
+  - `Module`
+  - `Capability`
+  - `Requirement`
+  - `Typed`
+  - `Typecheck`
+  - `Swarm.Effect.Unify`
+    - [`Swarm.Effect.Unify`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify.hs): definition of a unification effect and some operations it supports.
+    - [`Swarm.Effect.Unify.Common`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Common.hs): common definitions (mostly re: substitution) used in implementations of unification.
+    - [`Swarm.Effect.Unify.Naive`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Naive.hs): a slow-but-obviously-correct implementation of unification.
+    - [`Swarm.Effect.Unify.Fast`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Fast.hs): a faster implementation of unification.
+- `Elaborate`
+- `Pipeline`
+- `Pretty`
+- `Value`
+- `Swarm.Language.LSP`
+
 ## `swarm-scenario`
 
 ## `swarm-engine`
