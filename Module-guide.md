@@ -4,7 +4,7 @@ To help with organization and enforce modularity, the codebase is first broken i
 
 * [`swarm-util`](#swarm-util): miscellaneous utilities
 * [`swarm-lang`](#swarm-lang): parsing, typechecking, etc. for the Swarm language
-* [`swarm-scenario`](#swarm-scenario): scenario descriptions, parsing, & processing
+* [`swarm-scenario`](#swarm-scenario): scenario/world descriptions, parsing, & processing
 * [`swarm-engine`](#swarm-engine): game simulation
 * [`swarm-doc`](#swarm-doc): generating documentation
 * [`swarm-tui`](#swarm-tui): textual user interface
@@ -24,13 +24,20 @@ The [`swarm-util`](https://github.com/swarm-game/swarm/tree/main/src/swarm-util)
 The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/Swarm) library contains definitions and tools for working with the Swarm programming language.
 
 - Syntax
-  - `Types`
-  - `Direction`
-  - [`Swarm.Language.Syntax`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Syntax.hs)
+  - [`Swarm.Language.Types`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Types.hs): Swarm language types and utilities for working with them.
+  - [`Swarm.Language.Direction`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Direction.hs): directions (right, left; north, south; etc.)
+  - [`Swarm.Language.Syntax`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Syntax.hs): the main module defining the abstract syntax of the Swarm language.
 - Parsing
-  - `Parser`
-  - `Parser.*`
-  - `Key`
+  - [`Swarm.Language.Parser`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser.hs): defines top-level function `readTerm` for parsing an expression of the Swarm language, returning an AST annotated with source locations and comments.
+  - `Swarm.Language.Parser.*`: various components of the parser:
+    - [`Util`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Util.hs): parsing utilities
+    - [`Core`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Core.hs): core parser definitions + utilities
+    - [`Lex`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Lex.hs): lexing/tokenizing
+    - [`Record`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Record.hs): parsing records at both the type and term level
+    - [`Type`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Type.hs): parsing Swarm language types
+    - [`Term`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Term.hs): parsing Swarm language terms
+    - [`Comment`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Comment.hs): re-inserting comments into the parsed AST
+  - [`Swarm.Language.Key`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Key.hs): data type, parsing + pretty printing for keys (*i.e.* key presses). 
 - Checking
   - `Context`
   - `Module`
