@@ -39,13 +39,13 @@ The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/
     - [`Comment`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Comment.hs): re-inserting comments into the parsed AST
   - [`Swarm.Language.Key`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Key.hs): data type, parsing + pretty printing for keys (*i.e.* key presses). 
 - Checking
-  - `Context`
-  - `Module`
-  - `Capability`
-  - `Requirement`
-  - `Typed`
-  - `Typecheck`
-  - `Swarm.Effect.Unify`
+  - [`Swarm.Language.Context`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Context.hs)
+  - [`Swarm.Language.Module`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Module.hs)
+  - [`Swarm.Language.Capability`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Capability.hs)
+  - [`Swarm.Language.Requirement`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Requirement.hs)
+  - [`Swarm.Language.Typed`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typed.hs)
+  - [`Swarm.Language.Typecheck`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typecheck.hs)
+  - `Swarm.Effect.Unify`: [unification](https://en.wikipedia.org/wiki/Unification_(computer_science)), i.e. solving equations between types.
     - [`Swarm.Effect.Unify`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify.hs): definition of a unification effect and some operations it supports.
     - [`Swarm.Effect.Unify.Common`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Common.hs): common definitions (mostly re: substitution) used in implementations of unification.
     - [`Swarm.Effect.Unify.Naive`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Naive.hs): a slow-but-obviously-correct implementation of unification.
