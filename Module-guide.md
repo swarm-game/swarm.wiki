@@ -39,12 +39,12 @@ The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/
     - [`Comment`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Comment.hs): re-inserting comments into the parsed AST
   - [`Swarm.Language.Key`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Key.hs): data type, parsing + pretty printing for keys (*i.e.* key presses). 
 - Checking
-  - [`Swarm.Language.Context`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Context.hs)
-  - [`Swarm.Language.Module`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Module.hs)
-  - [`Swarm.Language.Capability`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Capability.hs)
-  - [`Swarm.Language.Requirement`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Requirement.hs)
-  - [`Swarm.Language.Typed`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typed.hs)
-  - [`Swarm.Language.Typecheck`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typecheck.hs)
+  - [`Swarm.Language.Context`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Context.hs): mappings from variables to information about them (types, requirements, ...)
+  - [`Swarm.Language.Module`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Module.hs): a module is a typechecked term together with a context of names defined in that term.
+  - [`Swarm.Language.Capability`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Capability.hs): definition of capabilities needed to use certain commands or language features.
+  - [`Swarm.Language.Requirement`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Requirement.hs): type and functions for dealing with *requirements*, *i.e.* what is needed to be able to build a robot executing a certain program.  Includes capabilities as well as inventory.
+  - [`Swarm.Language.Typed`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typed.hs): values packaged together with their type and requirements.
+  - [`Swarm.Language.Typecheck`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typecheck.hs): the main type checking + inference algorithm.
   - `Swarm.Effect.Unify`: [unification](https://en.wikipedia.org/wiki/Unification_(computer_science)), i.e. solving equations between types.
     - [`Swarm.Effect.Unify`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify.hs): definition of a unification effect and some operations it supports.
     - [`Swarm.Effect.Unify.Common`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Common.hs): common definitions (mostly re: substitution) used in implementations of unification.
