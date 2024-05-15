@@ -50,11 +50,11 @@ The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/
     - [`Swarm.Effect.Unify.Common`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Common.hs): common definitions (mostly re: substitution) used in implementations of unification.
     - [`Swarm.Effect.Unify.Naive`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Naive.hs): a slow-but-obviously-correct implementation of unification.
     - [`Swarm.Effect.Unify.Fast`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Fast.hs): a faster implementation of unification.
-- `Elaborate`
-- `Pipeline`
-- `Pretty`
-- `Value`
-- `Swarm.Language.LSP`
+- [`Swarm.Language.Elaborate`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Elaborate.hs): term elaboration that happens after type checking.
+- [`Swarm.Language.Pipeline`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Pipeline.hs): the entire term processing pipeline: parse -> type check -> requirements analysis -> elaborate.
+- [`Swarm.Language.Pretty`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Pretty.hs): pretty-printing for the Swarm language.
+- [`Swarm.Language.Value`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Value.hs): runtime values.
+- [`Swarm.Language.LSP.*`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/LSP.hs): implementation of the Language Server Protocol.
 
 ## `swarm-scenario`
 
