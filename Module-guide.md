@@ -58,6 +58,10 @@ The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/
 
 ## `swarm-scenario`
 
+- `Swarm.Constant`
+- `Swarm.Util.Content`
+- `Swarm.Util.Effect`
+
 ## `swarm-engine`
 
 ## `swarm-doc`
