@@ -21,17 +21,17 @@ The [`swarm-util`](https://github.com/swarm-game/swarm/tree/main/src/swarm-util)
 
 ## `swarm-lang`
 
-The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/Swarm) library contains definitions and tools for working with the Swarm programming language.
+The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/Swarm) library contains definitions and tools for working with the Swarm programming language.  Unless otherwise noted all module names listed below begin with `Swarm.Language`.
 
 ![graph](https://github.com/swarm-game/swarm/assets/533859/4787444e-cbe3-4c41-9555-529940bed7be)
 
 - Syntax
-  - [`Swarm.Language.Types`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Types.hs): Swarm language types and utilities for working with them.
-  - [`Swarm.Language.Direction`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Direction.hs): directions (right, left; north, south; etc.)
-  - [`Swarm.Language.Syntax`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Syntax.hs): the main module defining the abstract syntax of the Swarm language.
+  - [`Types`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Types.hs): Swarm language types and utilities for working with them.
+  - [`Direction`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Direction.hs): directions (right, left; north, south; etc.)
+  - [`Syntax`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Syntax.hs): the main module defining the abstract syntax of the Swarm language.
 - Parsing
-  - [`Swarm.Language.Parser`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser.hs): defines top-level function `readTerm` for parsing an expression of the Swarm language, returning an AST annotated with source locations and comments.
-  - `Swarm.Language.Parser.*`: various components of the parser:
+  - [`Parser`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser.hs): defines top-level function `readTerm` for parsing an expression of the Swarm language, returning an AST annotated with source locations and comments.
+  - `Parser.*`: various components of the parser:
     - [`Util`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Util.hs): parsing utilities
     - [`Core`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Core.hs): core parser definitions + utilities
     - [`Lex`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Lex.hs): lexing/tokenizing
@@ -39,30 +39,57 @@ The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/
     - [`Type`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Type.hs): parsing Swarm language types
     - [`Term`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Term.hs): parsing Swarm language terms
     - [`Comment`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Parser/Comment.hs): re-inserting comments into the parsed AST
-  - [`Swarm.Language.Key`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Key.hs): data type, parsing + pretty printing for keys (*i.e.* key presses). 
+  - [`Key`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Key.hs): data type, parsing + pretty printing for keys (*i.e.* key presses). 
 - Checking
-  - [`Swarm.Language.Context`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Context.hs): mappings from variables to information about them (types, requirements, ...)
-  - [`Swarm.Language.Module`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Module.hs): a module is a typechecked term together with a context of names defined in that term.
-  - [`Swarm.Language.Capability`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Capability.hs): definition of capabilities needed to use certain commands or language features.
-  - [`Swarm.Language.Requirement`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Requirement.hs): type and functions for dealing with *requirements*, *i.e.* what is needed to be able to build a robot executing a certain program.  Includes capabilities as well as inventory.
-  - [`Swarm.Language.Typed`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typed.hs): values packaged together with their type and requirements.
-  - [`Swarm.Language.Typecheck`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typecheck.hs): the main type checking + inference algorithm.
-  - `Swarm.Effect.Unify`: [unification](https://en.wikipedia.org/wiki/Unification_(computer_science)), i.e. solving equations between types.
+  - [`Context`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Context.hs): mappings from variables to information about them (types, requirements, ...)
+  - [`Module`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Module.hs): a module is a typechecked term together with a context of names defined in that term.
+  - [`Capability`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Capability.hs): definition of capabilities needed to use certain commands or language features.
+  - [`Requirement`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Requirement.hs): type and functions for dealing with *requirements*, *i.e.* what is needed to be able to build a robot executing a certain program.  Includes capabilities as well as inventory.
+  - [`Typed`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typed.hs): values packaged together with their type and requirements.
+  - [`Typecheck`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Typecheck.hs): the main type checking + inference algorithm.
+  - [unification](https://en.wikipedia.org/wiki/Unification_(computer_science)), i.e. solving equations between types:
     - [`Swarm.Effect.Unify`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify.hs): definition of a unification effect and some operations it supports.
     - [`Swarm.Effect.Unify.Common`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Common.hs): common definitions (mostly re: substitution) used in implementations of unification.
     - [`Swarm.Effect.Unify.Naive`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Naive.hs): a slow-but-obviously-correct implementation of unification.
     - [`Swarm.Effect.Unify.Fast`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Effect/Unify/Fast.hs): a faster implementation of unification.
-- [`Swarm.Language.Elaborate`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Elaborate.hs): term elaboration that happens after type checking.
-- [`Swarm.Language.Pipeline`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Pipeline.hs): the entire term processing pipeline: parse -> type check -> requirements analysis -> elaborate.
-- [`Swarm.Language.Pretty`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Pretty.hs): pretty-printing for the Swarm language.
-- [`Swarm.Language.Value`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Value.hs): runtime values.
-- [`Swarm.Language.LSP.*`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/LSP.hs): implementation of the Language Server Protocol.
+- [`Elaborate`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Elaborate.hs): term elaboration that happens after type checking.
+- [`Pipeline`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Pipeline.hs): the entire term processing pipeline: parse -> type check -> requirements analysis -> elaborate.
+- [`Pretty`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Pretty.hs): pretty-printing for the Swarm language.
+- [`Value`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Value.hs): runtime values.
+- [`LSP.*`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/LSP.hs): implementation of the Language Server Protocol.
 
 ## `swarm-scenario`
+
+![graph](https://github.com/swarm-game/swarm/assets/533859/343ff007-4a5a-4faf-a31d-708aca9588a6)
+
+First, some miscellaneous modules.
 
 - `Swarm.Constant`
 - `Swarm.Util.Content`
 - `Swarm.Util.Effect`
+
+All the rest of the modules live under the `Swarm.Game` namespace.
+
+- Failures and loading
+  - `Failure`
+  - `ResourceLoading`
+- entities + terrain
+  - `Display`
+  - `Location`
+  - `Universe`
+  - `Terrain`
+  - `Entity`
+  - `Device`
+  - `Ingredients`
+  - `Recipe`
+  - `Land`
+- Robots
+  - `Robot`
+  - `Robot.Walk`
+- World DSL
+  - `World.*`
+- Scenarios
+  - `Scenario`
 
 ## `swarm-engine`
 
