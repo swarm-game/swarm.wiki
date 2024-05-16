@@ -23,6 +23,8 @@ The [`swarm-util`](https://github.com/swarm-game/swarm/tree/main/src/swarm-util)
 
 The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/Swarm) library contains definitions and tools for working with the Swarm programming language.
 
+![graph](https://github.com/swarm-game/swarm/assets/533859/4787444e-cbe3-4c41-9555-529940bed7be)
+
 - Syntax
   - [`Swarm.Language.Types`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Types.hs): Swarm language types and utilities for working with them.
   - [`Swarm.Language.Direction`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Direction.hs): directions (right, left; north, south; etc.)
