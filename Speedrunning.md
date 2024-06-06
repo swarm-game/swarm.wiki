@@ -2,7 +2,7 @@ Ready to prove you're the fastest robot swarm wrangler in the west?  Try Swarm s
 
 # Uploading/hosting
 
-We recommend recording and hosting speedruns via [asciinema](https://asciinema.org/) .
+We recommend recording and hosting speedruns via [asciinema](https://asciinema.org/), though note there is a limit (25MB?) on asciicast upload size.  Speedruns longer than 10 minutes or so may need to just be recorded as a normal video.
 
 # Categories
 
@@ -58,3 +58,8 @@ Some default speedrun scenarios can be found in the New Game menu, under Speedru
 ## Forester
 
 ## Mithril
+
+* best time/random seed in 21:02 by Brent Yorgey (sadly the asciicast was too large to upload)
+
+    ![mithril-speedrun-proof](https://github.com/swarm-game/swarm/assets/533859/8520c9e6-297f-4bba-8a49-697fdd5aa2e7)
+
