@@ -16,7 +16,7 @@ To be notified of edits to the wiki, you can subscribe to https://github.com/swa
 ** [[Screencasts]]
 ** [[Speedrunning]]
 ** [[Code golf]]
-* The first [[Swarm swarm]] (collaborative Swarm hackathon) happened on Wednesday, December 14, 2022.
+* The third [[Swarm swarm]] (collaborative, virtual Swarm hackathon) will be Saturday, June 15, 2024.
 * Info for developers
 ** [[Module guide]]
 ** [[Gameplay and design philosophy]]
