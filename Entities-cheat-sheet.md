@@ -70,6 +70,7 @@ This is a quick-overview table of entities - click the name for detailed descrip
 | `@`  | [hearing aid](#hearing-aid)                                   | listen                           |                               | :heavy_check_mark:            |
 | `─`  | [horizontal wall](#horizontal-wall)                           |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
 | `8`  | [hourglass](#hourglass)                                       | timerel                          |                               | :heavy_check_mark:            |
+| `∞`  | [hyperloop](#hyperloop)                                       | arith, sum, prod, rectype        |                               | :heavy_check_mark:            |
 | `I`  | [infinite improbability drive](#infinite-improbability-drive) | teleport                         |                               | :heavy_check_mark:            |
 | `*`  | [iron gear](#iron-gear)                                       |                                  |                               | :heavy_check_mark:            |
 | `Å`  | [iron mine](#iron-mine)                                       |                                  |                               | :negative_squared_cross_mark: |
@@ -79,6 +80,7 @@ This is a quick-overview table of entities - click the name for detailed descrip
 | `K`  | [keyboard](#keyboard)                                         | handleinput                      |                               | :heavy_check_mark:            |
 | `λ`  | [lambda](#lambda)                                             | lambda                           | Growable                      | :heavy_check_mark:            |
 | `┤`  | [left and vertical wall](#left-and-vertical-wall)             |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
+| `O`  | [lens](#lens)                                                 |                                  |                               | :heavy_check_mark:            |
 | `Ж`  | [life support system](#life-support-system)                   |                                  |                               | :heavy_check_mark:            |
 | `t`  | [linotype](#linotype)                                         | format                           |                               | :heavy_check_mark:            |
 | `o`  | [lodestone](#lodestone)                                       | negation                         |                               | :heavy_check_mark:            |
@@ -168,18 +170,11 @@ builds a robot and then views it.
  - Capabilities: arith, sum, prod
 
 
-A calculator with Advanced Display Technology (an attached typewriter that can print out the results).  For some reason, in addition to the usual arithmetic on numbers, an ADT calculator can also do arithmetic on types!  After all, the helpful typewritten manual explains, a type is just a collection of values, and a finite collection of values is just a fancy number.  For example, the type `bool` is just a fancy version of the number 2, where the two things happen to be labelled `false` and `true`.  There are also types `unit` and `void` that correspond to 1 and 0, respectively.
+A calculator with Advanced Display Technology (an attached typewriter that can print out the results).  For some reason, in addition to the usual arithmetic on numbers, an ADT calculator can also do arithmetic on types!  After all, the helpful typewritten manual explains, a type is just a collection of values, and a finite collection of values is just a fancy number.  For example, the type `Bool` is just a fancy version of the number 2, where the two things happen to be labelled `false` and `true`.  There are also types `Unit` and `Void` that correspond to 1 and 0, respectively.
 
-The product of two types is a type of pairs, since, for example, if `t` is a type with three elements, then there are 2 * 3 = 6 different pairs containing a `bool` and a `t`, that is, 6 elements of type `bool * t`.  For working with products of types, the ADT calculator enables pair syntax `(1, "Hi!")` as well as the projection functions `fst : ∀ a b. a * b ->
-             a` and `snd : ∀ a b. a * b ->
-             b`.
+The product of two types is a type of pairs, since, for example, if `t` is a type with three elements, then there are 2 * 3 = 6 different pairs containing a `Bool` and a `t`, that is, 6 elements of type `Bool * t`.  For working with products of types, the ADT calculator enables pair syntax `(1, "Hi!")` as well as the projection functions `fst : ∀ a b. (a * b) -> a` and `snd : ∀ a b. (a * b) -> b`.
 
-The sum of two types is a type with two options; for example, a value of type `bool + t` is either a `bool` value or a `t` value, and there are `2 + 3 == 5` such values.  For working with sums of types, the ADT calculator provides the injection functions `inl : ∀ a b. a ->
-             a + b` and `inr : ∀ a b. b ->
-             a + b`, as well as the case analysis function `case : ∀ a b c. a + b ->
-                (a -> c) ->
-                (b -> c) ->
-                c`.  For example, `case (inl 3) (\x. 2 * x) (\y. 3 * y) == 6`, and `case (inr 3) (\x. 2 * x) (\y. 3 * y) == 9`.
+The sum of two types is a type with two options; for example, a value of type `Bool + t` is either a `Bool` value or a `t` value, and there are `2 + 3 == 5` such values.  For working with sums of types, the ADT calculator provides the injection functions `inl : ∀ a b. a -> (a + b)` and `inr : ∀ a b. b -> (a + b)`, as well as the case analysis function `case : ∀ a b c. (a + b) -> (a -> c) -> (b -> c) -> c`.  For example, `case (inl 3) (\x. 2 * x) (\y. 3 * y) == 6`, and `case (inr 3) (\x. 2 * x) (\y. 3 * y) == 9`.
 
 
 ## Elmer's glue
@@ -193,9 +188,11 @@ Polyvinyl acetate. Popular adhesive for crafting. Of dubious nutritional value.
 
 Facilitates the concatenation of text values.
 
-The infix operator `++ : text -> text -> text` can be used to concatenate two text values.  For example,
+The infix operator `++ : Text -> Text -> Text` can be used to concatenate two `Text` values.  For example,
 
-"Number of widgets: " ++ format numWidgets
+```
+let numWidgets = 42 in "Number of widgets: " ++ format numWidgets
+```
 
 
 ## GPS receiver
@@ -205,7 +202,7 @@ The infix operator `++ : text -> text -> text` can be used to concatenate two te
  - Capabilities: senseloc
 
 
-A GPS receiver triangulates your current (x,y) coordinates from some convenient satellite signals, enabling the command `whereami : cmd (int * int)`.
+A GPS receiver triangulates your current (x,y) coordinates from some convenient satellite signals, enabling the command `whereami : Cmd (Int * Int)`.
 
 
 ## I/O cable
@@ -255,11 +252,9 @@ A device for transforming electric current into radio waves, and vice versa.  An
 
 Antennas can also be used to locate nearby actors, by bouncing radio waves off them and listening for the echo.  This capability can be accessed via two commands:
 
-`meet : cmd (unit + actor)` tries to locate a nearby actor (a robot, or... something else?) up to one cell away. It returns a reference to the nearest actor, or a unit value if none are found.
+`meet : Cmd (Unit + Actor)` tries to locate a nearby actor (a robot, or... something else?) up to one cell away. It returns a reference to the nearest actor, or a unit value if none are found.
 
-`meetall : ∀ b. (b -> actor -> cmd b) ->
-               b ->
-               cmd b` runs a command on every nearby actor (other than oneself), folding over the results to compute a final result of type `b`.  For example, if `x`, `y`, and `z` are nearby actors, then `meetAll f b0` is equivalent to `b1 <- f b0 x; b2 <- f b1 y; f b2 z`.
+`meetall : Cmd (rec l. Unit + (Actor * l))` returns a list of all the nearby actors other than oneself.
 
 
 ## ash
@@ -359,14 +354,11 @@ Just like the bit it has two sides and when you flip it, it lands perfectly rand
 
 This enables the `structure` and `floorplan` commands to locate and analyze structures placed in the world.
 
-`structure : text ->
-            int ->
-            cmd (unit + int * int * int)`
+`structure : Text -> Int -> Cmd (Unit + (Int * (Int * Int)))`
 
 Gets the x, y coordinates of the southwest corner of a constructed structure, by name and index.
 
-`floorplan : text ->
-            cmd (int * int)`
+`floorplan : Text -> Cmd (Int * Int)`
 
 Gets the dimensions of a structure template.
 
@@ -455,11 +447,10 @@ A calculator allows a robot to do basic arithmetic calculations: addition, subtr
 Simple, yet accurate measuring device. Can determine the length of a text value.
 
 ```
-chars : text ->
-        int
+chars : Text -> Int
 ```
 
-computes the number of characters in a `text` value.
+computes the number of characters in a `Text` value.
 
 
 ## camera
@@ -489,10 +480,9 @@ A circuit is needed for constructing various "smart" devices.
 
 A clock is a device for keeping track of time.  It enables the `wait` and `time` commands.
 
-`time : cmd int` returns the current time, measured in game ticks since the beginning of the game.
+`time : Cmd Int` returns the current time, measured in game ticks since the beginning of the game.
 
-`wait : int ->
-       cmd unit` causes a robot to sleep for a specified amount of time (measured in game ticks).
+`wait : Int -> Cmd Unit` causes a robot to sleep for a specified amount of time (measured in game ticks).
 
 
 ## comparator
@@ -520,7 +510,7 @@ A compass gives a robot the ability to orient using the cardinal directions nort
 move;
 turn north`
 
-It also enables the `heading : cmd dir` command, which returns the robot's current heading. For example, the following code moves east and then restores the same heading as before:
+It also enables the `heading : Cmd Dir` command, which returns the robot's current heading. For example, the following code moves east and then restores the same heading as before:
 
 `d <- heading;
 turn east;
@@ -581,8 +571,7 @@ A plant with tufts of soft fibers that can be harvested and used to make things,
  - Capabilities: count
 
 
-A counter enables the command `count : text ->
-        cmd int`, which counts how many occurrences of an entity are currently in the inventory.  This is an upgraded version of the `has` command, which returns a bool instead of an int and does not require any special device.
+A counter enables the command `count : Text -> Cmd Int`, which counts how many occurrences of an entity are currently in the inventory.  This is an upgraded version of the `has` command, which returns a `Bool` instead of an `Int` and does not require any special device.
 
 
 ## cup of tea
@@ -612,12 +601,9 @@ Delicious curry cooked from wild lambdas.
 
 A handy lookup table for converting from characters to numeric codes and back, shaped for some reason into a ring.  When equipped, it enables two functions:
 
-`charat : int ->
-         text ->
-         int` returns the numeric code of the character at a specific index in a (0-indexed) `text` value.
+`charat : Int -> Text -> Int` returns the numeric code of the character at a specific index in a (0-indexed) `Text` value.
 
-`tochar : int ->
-         text` creates a singleton (length-1) `text` value containing a character with the given numeric code.
+`tochar : Int -> Text` creates a singleton (length-1) `Text` value containing a character with the given numeric code.
 
 
 ## deep mine
@@ -650,11 +636,11 @@ An explosive device which can be used to self-destruct, via the `selfdestruct` c
 A dictionary allows a robot to remember definitions and reuse them later.  You can access this ability with either a `def` command, which creates a name for an expression or command that is available from then on, or with a `let` expression, which names an expression or command locally within another expression.
 
 ```
-def m2: cmd unit = move; move end
+def m2: Cmd Unit = move; move end
 ```
 
 ```
-let x: int = 3 in x ^ 2 + 2 * x + 1
+let x: Int = 3 in x ^ 2 + 2 * x + 1
 ```
 
 The type annotations in `def` are optional.
@@ -678,7 +664,7 @@ A down and horizontal wall.
 
 A broad, sturdy surface that can be attached to a robot and used to `push` objects.
 
-`push : cmd unit` will advance the robot and the entity in front of it forward by one step.
+`push : Cmd Unit` will advance the robot and the entity in front of it forward by one step.
 
 
 ## drill
@@ -792,7 +778,7 @@ The `grab` command takes no arguments; it simply grabs whatever is available, an
 
 The `place` command takes one argument, the name of the item to place.  The item is removed from the robot's inventory and placed in the robot's current cell (which must be empty).  Raises an exception if the operation fails.
 
-The `give` command takes two arguments: the actor to give an item to (which can be at most 1 cell away), and the name of the item to give. Raises an exception if the operation fails.
+The `give` command takes two arguments: the `Actor` to give an item to (which can be at most 1 cell away), and the name of the item to give. Raises an exception if the operation fails.
 
 
 ## halting oracle
@@ -804,8 +790,7 @@ The `give` command takes two arguments: the actor to give an item to (which can 
 
 A device to solve the halting problem. When asked if a particular robot program will halt, it always answers YES. And it is always correct... or else!
 
-Enables the command `halt : actor ->
-       cmd unit` which takes a robot as an argument and, if it is up to one cell away, cancels its currently running program (if any).  In creative mode, there is no distance limitation.
+Enables the command `halt : Actor -> Cmd Unit` which takes a robot as an argument and, if it is up to one cell away, cancels its currently running program (if any).  In creative mode, there is no distance limitation.
 
 
 ## handle
@@ -869,8 +854,17 @@ A horizontal wall.
 
 An hourglass can measure the relative passage of time.  It enables the `wait` command.
 
-`wait : int ->
-       cmd unit` causes a robot to sleep for a specified amount of time (measured in game ticks).
+`wait : Int -> Cmd Unit` causes a robot to sleep for a specified amount of time (measured in game ticks).
+
+
+## hyperloop
+
+ - Char: `∞`
+ - Properties: Pickable
+ - Capabilities: arith, sum, prod, rectype
+
+
+Is it a calculator with a strange antenna?  A strange loop with a built-in calculator?  Who can say?  A `hyperloop` gives you the ability to create recursive types: the type `rec t. T(t)` (where `T(t)` is some type containing `t`) is the type `t` such that `t = T(t)`. For exmple, `rec l. Unit + Int * l` is the type of lists of integers.
 
 
 ## infinite improbability drive
@@ -880,7 +874,7 @@ An hourglass can measure the relative passage of time.  It enables the `wait` co
  - Capabilities: teleport
 
 
-Enables the `teleport` command, which takes as arguments an `actor` and a location in the form of a pair of coordinates, and teleports the given actor to the specified coordinates (and may also have some improbable side effects).
+Enables the `teleport` command, which takes as arguments an `Actor` and a location in the form of a pair of coordinates, and teleports the given actor to the specified coordinates (and may also have some improbable side effects).
 
 
 ## iron gear
@@ -940,12 +934,9 @@ A versatile item, with uses such as opening locked doors, entering input, and re
 
 A small device with multiple keys, adapted for your unique anatomy.
 
-`installkeyhandler : text ->
-                    (key -> cmd unit) ->
-                    cmd unit` installs a custom handler function that can be activated to respond to keyboard inputs typed at the REPL.
+`installkeyhandler : Text -> (Key -> Cmd Unit) -> Cmd Unit` installs a custom handler function that can be activated to respond to keyboard inputs typed at the REPL.
 
-`key : text ->
-      key` constructs values of type `key`, for example `key "Down"` or `key "C-S-x"`.
+`key : Text -> Key` constructs values of type `Key`, for example `key "Down"` or `key "C-S-x"`.
 
 
 ## lambda
@@ -960,7 +951,7 @@ A wild lambda.  They are somewhat rare, but regrow when picked.  Lambdas are del
 Lambdas can also be used to create functions. For example,
 
 ```
-def thrice: cmd unit -> cmd unit = \c. c; c; c end
+def thrice: Cmd Unit -> Cmd Unit = \c. c; c; c end
 ```
 
 defines the function `thrice` which repeats a command three times.
@@ -973,6 +964,15 @@ defines the function `thrice` which repeats a command three times.
 
 
 A left and vertical wall.
+
+
+## lens
+
+ - Char: `O`
+ - Properties: Pickable
+
+
+A polished, rounded piece of glass, capable of focusing rays of light.
 
 
 ## life support system
@@ -996,8 +996,7 @@ Employs hot lead typesetting to arrange glyphs into a mold for printing.
 An equipped `linotype` device enables the `format` command:
 
 ```
-format : ∀ a. a ->
-              text
+format : ∀ a. a -> Text
 ```
 
 which can turn any value into a suitable text representation.
@@ -1127,8 +1126,7 @@ will attempt to move, but if that fails, turn left instead.
 
 An electronic "nose" that can tell how far away something is.
 
-`sniff : text ->
-        cmd int` returns the distance to the nearest specified entity.
+`sniff : Text -> Cmd Int` returns the distance to the nearest specified entity.
 
 
 ## paper
@@ -1222,8 +1220,7 @@ A medium-sized rock, picked up from the ground or created by drilling. Can be gr
 
 Enables robots to use the `watch` and `wait` commands.
 
-`watch : dir ->
-        cmd unit` will mark an adjacent (in the specified direction) location of interest to monitor for placement or removal of items. A subsequent call to `wait` will be interrupted upon a change to the location.
+`watch : Dir -> Cmd Unit` will mark an adjacent (in the specified direction) location of interest to monitor for placement or removal of items. A subsequent call to `wait` will be interrupted upon a change to the location.
 
 
 ## rubber
@@ -1246,7 +1243,7 @@ A rubber band can tie multiple commands together so that other robots can't exec
 
 ```
 b <- ishere "rock";
-if b {grab; return ()} {noop}
+if b {grab; return ()} {}
 ```
 
 This seems like a safe way to execute `grab` only when there is a rock to grab.  However, it is actually possible for the `grab` to fail, if some other robot B snatches the rock right after robot A sensed it and before robot A got around to grabbing it on the next game tick.
@@ -1256,7 +1253,7 @@ This will make robot A very sad and it will crash.
 To prevent this situation, robot A can wrap the commands in `atomic`, like so:
 
 ```
-atomic (b <- ishere "rock"; if b {grab; return ()} {noop})
+atomic (b <- ishere "rock"; if b {grab; return ()} {})
 ```
 
 
@@ -1278,8 +1275,7 @@ A substance composed mostly of tiny rocks and mineral particles that can be used
 
 With a scanner device, robots can use the `scan` command to learn about their surroundings.  Simply give `scan` a direction in which to scan, and information about the scanned item (if any) will be added to the robot's inventory.
 
-A scanner also enables `blocked : cmd bool`, which returns a boolean value indicating whether the robot's path is blocked (i.e. whether executing a `move` command would fail); `ishere : text ->
-         cmd bool` for checking whether the current cell contains a particular entity; and `isempty : cmd bool` for checking whether the current cell is empty of entities. Note that `ishere` and `isempty` do not detect robots, only entities.
+A scanner also enables `blocked : Cmd Bool`, which returns a boolean value indicating whether the robot's path is blocked (i.e. whether executing a `move` command would fail); `ishere : Text -> Cmd Bool` for checking whether the current cell contains a particular entity; and `isempty : Cmd Bool` for checking whether the current cell is empty of entities. Note that `ishere` and `isempty` do not detect robots, only entities.
 
 Finally, robots can use the `upload` command to copy their accumulated knowledge to another nearby robot; for example, `upload base`.
 
@@ -1342,23 +1338,19 @@ Two copper wires twisted together in a strange shape that loops back on itself. 
 
 A long, flexible device for transferring either force or information, made of twisted cotton fibers.  Multiple strings can also be woven into larger configurations such as cloth or nets.
 
-An equipped `string` device enables several commands for working with `text` values:
+An equipped `string` device enables several commands for working with `Text` values:
 
-`format : ∀ a. a ->
-              text` can turn any value into a suitable text representation.
+`format : ∀ a. a -> Text` can turn any value into a suitable text representation.
 
-The infix operator `++ : text -> text -> text` can be used to concatenate two text values.  For example,
+The infix operator `++ : Text -> Text -> Text` can be used to concatenate two text values.  For example,
 
 ```
 let numWidgets = 42 in "Number of widgets: " ++ format numWidgets
 ```
 
-`chars : text ->
-        int` computes the number of characters in a `text` value.
+`chars : Text -> Int` computes the number of characters in a `Text` value.
 
-`split : int ->
-        text ->
-        text * text` splits a `text` value into two pieces, one before the given index and one after.
+`split : Int -> Text -> (Text * Text)` splits a `Text` value into two pieces, one before the given index and one after.
 
 
 ## tank treads
@@ -1519,7 +1511,7 @@ A vertical wall.
 
 A device for reading and writing data on circular platters made of a soft plastic material.  The stylus must be made of a hard and durable material, with a special tip that relies on quantum effects to extract high-density information.
 
-Also allows manipulating composite values consisting of a collection of named fields.  For example, `[x = 2, y = "hi"]` is a value of type `[x : int, y : text]`.  Individual fields can be projected using dot notation.  For example, `let r = [x = 2, y = "hi"] in r.x` has the value `2`.  The order of the fields does not matter.
+Also allows manipulating composite values consisting of a collection of named fields.  For example, `[x = 2, y = "hi"]` is a value of type `[x : Int, y : Text]`.  Individual fields can be projected using dot notation.  For example, `let r = [x = 2, y = "hi"] in r.x` has the value `2`.  The order of the fields does not matter.
 
 
 ## water
@@ -1552,12 +1544,10 @@ A simple machine for the textually-inclined; plain but effective.
 An equipped `wedge` enables the `split` command:
 
 ```
-split : int ->
-        text ->
-        text * text
+split : Int -> Text -> (Text * Text)
 ```
 
-splits a `text` value into two pieces, one before the given index and one after.
+splits a `Text` value into two pieces, one before the given index and one after.
 
 
 ## welder
