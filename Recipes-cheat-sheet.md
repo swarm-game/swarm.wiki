@@ -2,12 +2,12 @@
 
 This generated graph shows how hard it is to obtain entities by crafting:
 
-|![recipes](https://github.com/swarm-game/swarm/assets/533859/7aabfc05-25d8-48de-98d0-18011bd8137b)|
+|![recipes](https://github.com/user-attachments/assets/023025e3-a93d-4c53-a1bf-8f8fa903f764)|
 |-|
 
 You can regenerate it with this command:
 ```bash
-cabal run swarm:swarm-docs -O0 -- recipes | sed -n '/^digraph/,$p' > docs/recipes.dot
+cabal run swarm:swarm-docs -O0 -- recipes --forward | sed -n '/^digraph/,$p' > docs/recipes.dot
 dot -Tsvg docs/recipes.dot -o docs/recipes.svg
 ```
 
