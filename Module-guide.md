@@ -4,6 +4,7 @@ To help with organization and enforce modularity, the codebase is first broken i
 
 * [`swarm-util`](#swarm-util): miscellaneous utilities
 * [`swarm-lang`](#swarm-lang): parsing, typechecking, etc. for the Swarm language
+* [`swarm-topography`](#swarm-topography): working with locations in 2D (sub-)worlds
 * [`swarm-scenario`](#swarm-scenario): scenario/world descriptions, parsing, & processing
 * [`swarm-engine`](#swarm-engine): game simulation
 * [`swarm-doc`](#swarm-doc): generating documentation
@@ -16,8 +17,11 @@ The [`swarm-util`](https://github.com/swarm-game/swarm/tree/main/src/swarm-util)
 
 - [`Control.Carrier.Accum.FixedStrict`](https://github.com/swarm-game/swarm/blob/main/src/swarm-util/Control/Carrier/Accum/FixedStrict.hs): this is a vendored version of `Control.Carrier.Accum.Strict` from the [fused-effects](https://hackage.haskell.org/package/fused%2Deffects) library that works around a [bug](https://github.com/fused-effects/fused-effects/issues/449).
 - [`Data.BoolExpr.Simplify`](https://github.com/swarm-game/swarm/blob/main/src/swarm-util/Data/BoolExpr/Simplify.hs): some additional functionality on top of the [`boolexpr`](https://hackage.haskell.org/package/boolexpr) library.
+- [`Swarm.Failure`](https://github.com/swarm-game/swarm/blob/main/src/swarm-util/Swarm/Failure.hs): data type and utilities for representing system failures.
+- [`Swarm.Pretty`](https://github.com/swarm-game/swarm/blob/main/src/swarm-util/Swarm/Pretty.hs): generic pretty-printing infrastructure.
+- [`Swarm.ResourceLoading`](https://github.com/swarm-game/swarm/blob/main/src/swarm-util/Swarm/ResourceLoading.hs): infrastructure for locating and loading data files.
 - [`Swarm.Util`](https://github.com/swarm-game/swarm/blob/main/src/swarm-util/Swarm/Util.hs): a collection of useful generic functions which are not specific to Swarm but not found elsewhere.
-- [`Swarm.Util.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-util/Swarm/Util): various more specialized utilities. 
+- [`Swarm.Util.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-util/Swarm/Util): various more specialized utilities.
 
 ## `swarm-lang`
 
@@ -58,38 +62,45 @@ The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/
 - [`Value`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/Value.hs): runtime values.
 - [`LSP.*`](https://github.com/swarm-game/swarm/blob/main/src/swarm-lang/Swarm/Language/LSP.hs): implementation of the Language Server Protocol.
 
+## `swarm-topography`
+
+- `Location`
+- `Universe`
+- `World.Coords`
+- `Scenario.Topography.*`
+
 ## `swarm-scenario`
 
 ![graph](https://github.com/swarm-game/swarm/assets/533859/343ff007-4a5a-4faf-a31d-708aca9588a6)
 
 First, some miscellaneous modules.
 
-- `Swarm.Constant`
-- `Swarm.Util.Content`
-- `Swarm.Util.Effect`
+- [`Swarm.Constant`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Constant.hs): miscellaneous constants, *e.g.* URLs
+- [`Swarm.Util.Content`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Util/Content.hs): utilities for extracting content (terrain and entities) from the world map.
 
 All the rest of the modules live under the `Swarm.Game` namespace.
 
-- Failures and loading
-  - `Failure`
-  - `ResourceLoading`
-- entities + terrain
-  - `Display`
-  - `Location`
-  - `Universe`
+- Entities + terrain:
+  - [`Display`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Display.hs): A `Display` tracks information needed to render terrain and entities in a single cell.
   - `Terrain`
   - `Entity`
+  - `Entity.Cosmetic`
+  - `Entity.Cosmetic.Assignment`
   - `Device`
   - `Ingredients`
   - `Recipe`
   - `Land`
+- `State.Config`
+- `State.Landscape`
 - Robots
   - `Robot`
   - `Robot.Walk`
 - World DSL
   - `World.*`
+- `Achievement.Definitions`
 - Scenarios
   - `Scenario`
+  - `Scenario.*`
 
 ## `swarm-engine`
 
