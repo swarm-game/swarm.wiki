@@ -6,129 +6,131 @@ If you notice this page is out-of-date, instead of editing it, you can help by r
 
 # Commands
 
-| Syntax                                    | Type                                                               | Capability      | Description                                                                                    |
-|-------------------------------------------|--------------------------------------------------------------------|-----------------|------------------------------------------------------------------------------------------------|
-| [`noop`](#Noop)                           | `Cmd Unit`                                                         |                 | Do nothing.                                                                                    |
-| [`wait`](#Wait)                           | `Int -> Cmd Unit`                                                  | timerel         | Wait for a number of time steps.                                                               |
-| [`selfdestruct`](#Selfdestruct)           | `Cmd Unit`                                                         | selfdestruct    | Self-destruct a robot.                                                                         |
-| [`move`](#Move)                           | `Cmd Unit`                                                         | move            | Move forward one step.                                                                         |
-| [`backup`](#Backup)                       | `Cmd Unit`                                                         | backup          | Move backward one step.                                                                        |
-| [`volume`](#Volume)                       | `Int -> Cmd (Unit + Int)`                                          | volume          | Measure enclosed volume.                                                                       |
-| [`path`](#Path)                           | `(Unit + Int) -> ((Int * Int) + Text) -> Cmd (Unit + (Dir * Int))` | path            | Obtain shortest path to the destination.                                                       |
-| [`push`](#Push)                           | `Cmd Unit`                                                         | push            | Push an entity forward one step.                                                               |
-| [`stride`](#Stride)                       | `Int -> Cmd Unit`                                                  | movemultiple    | Move forward multiple steps.                                                                   |
-| [`turn`](#Turn)                           | `Dir -> Cmd Unit`                                                  | turn            | Turn in some direction.                                                                        |
-| [`grab`](#Grab)                           | `Cmd Text`                                                         | grab            | Grab an item from the current location.                                                        |
-| [`harvest`](#Harvest)                     | `Cmd Text`                                                         | harvest         | Harvest an item from the current location.                                                     |
-| [`sow`](#Sow)                             | `Text -> Cmd Unit`                                                 | sow             | Plant a seed at current location                                                               |
-| [`ignite`](#Ignite)                       | `Dir -> Cmd Unit`                                                  | ignite          | Ignite a combustible item in the specified direction.                                          |
-| [`place`](#Place)                         | `Text -> Cmd Unit`                                                 | place           | Place an item at the current location.                                                         |
-| [`ping`](#Ping)                           | `Actor -> Cmd (Unit + (Int * Int))`                                | ping            | Obtain the relative location of another robot.                                                 |
-| [`give`](#Give)                           | `Actor -> Text -> Cmd Unit`                                        | give            | Give an item to another actor nearby.                                                          |
-| [`equip`](#Equip)                         | `Text -> Cmd Unit`                                                 | equip           | Equip a device on oneself.                                                                     |
-| [`unequip`](#Unequip)                     | `Text -> Cmd Unit`                                                 | unequip         | Unequip an equipped device, returning to inventory.                                            |
-| [`make`](#Make)                           | `Text -> Cmd Unit`                                                 | make            | Make an item using a recipe.                                                                   |
-| [`has`](#Has)                             | `Text -> Cmd Bool`                                                 |                 | Sense whether the robot has a given item in its inventory.                                     |
-| [`equipped`](#Equipped)                   | `Text -> Cmd Bool`                                                 |                 | Sense whether the robot has a specific device equipped.                                        |
-| [`count`](#Count)                         | `Text -> Cmd Int`                                                  | count           | Get the count of a given item in a robot's inventory.                                          |
-| [`drill`](#Drill)                         | `Dir -> Cmd (Unit + Text)`                                         | drill           | Drill through an entity.                                                                       |
-| [`use`](#Use)                             | `Text -> Dir -> Cmd (Unit + Text)`                                 |                 | Use one entity upon another.                                                                   |
-| [`build`](#Build)                         | `∀ a. {Cmd a} -> Cmd Actor`                                        | build           | Construct a new robot.                                                                         |
-| [`salvage`](#Salvage)                     | `Cmd Unit`                                                         | salvage         | Deconstruct an old robot.                                                                      |
-| [`reprogram`](#Reprogram)                 | `∀ a. Actor -> {Cmd a} -> Cmd Unit`                                | reprogram       | Reprogram another robot with a new command.                                                    |
-| [`say`](#Say)                             | `Text -> Cmd Unit`                                                 |                 | Emit a message.                                                                                |
-| [`listen`](#Listen)                       | `Cmd Text`                                                         | listen          | Listen for a message from other actors.                                                        |
-| [`log`](#Log)                             | `Text -> Cmd Unit`                                                 | log             | Log the string in the robot's logger.                                                          |
-| [`view`](#View)                           | `Actor -> Cmd Unit`                                                |                 | View the given actor.                                                                          |
-| [`appear`](#Appear)                       | `Text -> (Unit + Text) -> Cmd Unit`                                | appear          | Set how the robot is displayed.                                                                |
-| [`create`](#Create)                       | `Text -> Cmd Unit`                                                 | god             | Create an item out of thin air.                                                                |
-| [`halt`](#Halt)                           | `Actor -> Cmd Unit`                                                | halt            | Tell a robot to halt.                                                                          |
-| [`time`](#Time)                           | `Cmd Int`                                                          | timeabs         | Get the current time.                                                                          |
-| [`scout`](#Scout)                         | `Dir -> Cmd Bool`                                                  | recondir        | Detect whether a robot is within line-of-sight in a direction.                                 |
-| [`whereami`](#Whereami)                   | `Cmd (Int * Int)`                                                  | senseloc        | Get the current x and y coordinates.                                                           |
-| [`waypoint`](#Waypoint)                   | `Text -> Int -> Cmd (Int * (Int * Int))`                           | waypoint        | Get the x, y coordinates of a named waypoint, by index                                         |
-| [`structure`](#Structure)                 | `Text -> Int -> Cmd (Unit + (Int * (Int * Int)))`                  | structure       | Get the x, y coordinates of the southwest corner of a constructed structure, by name and index |
-| [`floorplan`](#Floorplan)                 | `Text -> Cmd (Int * Int)`                                          | structure       | Get the dimensions of a structure template                                                     |
-| [`hastag`](#HasTag)                       | `Text -> Text -> Cmd Bool`                                         | hastag          | Check whether the given entity has the given tag                                               |
-| [`tagmembers`](#TagMembers)               | `Text -> Int -> Cmd (Int * Text)`                                  | tagmembers      | Get the entities labeled by a tag.                                                             |
-| [`detect`](#Detect)                       | `Text -> ((Int * Int) * (Int * Int)) -> Cmd (Unit + (Int * Int))`  | detectloc       | Detect an entity within a rectangle.                                                           |
-| [`resonate`](#Resonate)                   | `Text -> ((Int * Int) * (Int * Int)) -> Cmd Int`                   | detectcount     | Count specific entities within a rectangle.                                                    |
-| [`density`](#Density)                     | `((Int * Int) * (Int * Int)) -> Cmd Int`                           | detectcount     | Count all entities within a rectangle.                                                         |
-| [`sniff`](#Sniff)                         | `Text -> Cmd Int`                                                  | detectdistance  | Determine distance to entity.                                                                  |
-| [`chirp`](#Chirp)                         | `Text -> Cmd Dir`                                                  | detectdirection | Determine direction to entity.                                                                 |
-| [`watch`](#Watch)                         | `Dir -> Cmd Unit`                                                  | wakeself        | Interrupt `wait` upon location changes.                                                        |
-| [`surveil`](#Surveil)                     | `(Int * Int) -> Cmd Unit`                                          | god             | Interrupt `wait` upon (remote) location changes.                                               |
-| [`heading`](#Heading)                     | `Cmd Dir`                                                          | orient          | Get the current heading.                                                                       |
-| [`blocked`](#Blocked)                     | `Cmd Bool`                                                         | sensefront      | See if the robot can move forward.                                                             |
-| [`scan`](#Scan)                           | `Dir -> Cmd (Unit + Text)`                                         | scan            | Scan a nearby location for entities.                                                           |
-| [`upload`](#Upload)                       | `Actor -> Cmd Unit`                                                | scan            | Upload a robot's known entities and log to another robot.                                      |
-| [`ishere`](#Ishere)                       | `Text -> Cmd Bool`                                                 | sensehere       | See if a specific entity is in the current location.                                           |
-| [`isempty`](#Isempty)                     | `Cmd Bool`                                                         | sensehere       | Check if the current location is empty.                                                        |
-| [`meet`](#Meet)                           | `Cmd (Unit + Actor)`                                               | meet            | Get a reference to a nearby actor, if there is one.                                            |
-| [`meetall`](#MeetAll)                     | `Cmd (rec l. Unit + (Actor * l))`                                  | meet            | Return a list of all the nearby actors.                                                        |
-| [`whoami`](#Whoami)                       | `Cmd Text`                                                         | whoami          | Get the robot's display name.                                                                  |
-| [`setname`](#Setname)                     | `Text -> Cmd Unit`                                                 |                 | Set the robot's display name.                                                                  |
-| [`random`](#Random)                       | `Int -> Cmd Int`                                                   | random          | Get a uniformly random integer.                                                                |
-| [`run`](#Run)                             | `Text -> Cmd Unit`                                                 |                 | Run a program loaded from a file.                                                              |
-| [`return`](#Return)                       | `∀ a. a -> Cmd a`                                                  |                 | Make the value a result in `cmd`.                                                              |
-| [`try`](#Try)                             | `∀ a. {Cmd a} -> {Cmd a} -> Cmd a`                                 | try             | Execute a command, catching errors.                                                            |
-| [`swap`](#Swap)                           | `Text -> Cmd Text`                                                 | swap            | Swap placed entity with one in inventory.                                                      |
-| [`atomic`](#Atomic)                       | `∀ a. Cmd a -> Cmd a`                                              | atomic          | Execute a block of commands atomically.                                                        |
-| [`instant`](#Instant)                     | `∀ a. Cmd a -> Cmd a`                                              | god             | Execute a block of commands instantly.                                                         |
-| [`installkeyhandler`](#InstallKeyHandler) | `Text -> (Key -> Cmd Unit) -> Cmd Unit`                            | handleinput     | Install a keyboard input handler.                                                              |
-| [`teleport`](#Teleport)                   | `Actor -> (Int * Int) -> Cmd Unit`                                 | teleport        | Teleport a robot to the given location.                                                        |
-| [`as`](#As)                               | `∀ a. Actor -> {Cmd a} -> Cmd a`                                   | god             | Hypothetically run a command as if you were another robot.                                     |
-| [`robotnamed`](#RobotNamed)               | `Text -> Cmd Actor`                                                | god             | Find an actor by name.                                                                         |
-| [`robotnumbered`](#RobotNumbered)         | `Int -> Cmd Actor`                                                 | god             | Find an actor by number.                                                                       |
-| [`knows`](#Knows)                         | `Text -> Cmd Bool`                                                 |                 | Check if the robot knows about an entity.                                                      |
+| Syntax                                    | Type                                                               | Capability        | Description                                                                                    |
+|-------------------------------------------|--------------------------------------------------------------------|-------------------|------------------------------------------------------------------------------------------------|
+| [`noop`](#Noop)                           | `Cmd Unit`                                                         |                   | Do nothing.                                                                                    |
+| [`wait`](#Wait)                           | `Int -> Cmd Unit`                                                  | wait              | Wait for a number of time steps.                                                               |
+| [`selfdestruct`](#Selfdestruct)           | `Cmd Unit`                                                         | selfdestruct      | Self-destruct a robot.                                                                         |
+| [`move`](#Move)                           | `Cmd Unit`                                                         | move              | Move forward one step.                                                                         |
+| [`backup`](#Backup)                       | `Cmd Unit`                                                         | backup            | Move backward one step.                                                                        |
+| [`volume`](#Volume)                       | `Int -> Cmd (Unit + Int)`                                          | volume            | Measure enclosed volume.                                                                       |
+| [`path`](#Path)                           | `(Unit + Int) -> ((Int * Int) + Text) -> Cmd (Unit + (Dir * Int))` | path              | Obtain shortest path to the destination.                                                       |
+| [`push`](#Push)                           | `Cmd Unit`                                                         | push              | Push an entity forward one step.                                                               |
+| [`stride`](#Stride)                       | `Int -> Cmd Unit`                                                  | stride            | Move forward multiple steps.                                                                   |
+| [`turn`](#Turn)                           | `Dir -> Cmd Unit`                                                  | turn              | Turn in some direction.                                                                        |
+| [`grab`](#Grab)                           | `Cmd Text`                                                         | grab              | Grab an item from the current location.                                                        |
+| [`harvest`](#Harvest)                     | `Cmd Text`                                                         | harvest           | Harvest an item from the current location.                                                     |
+| [`sow`](#Sow)                             | `Text -> Cmd Unit`                                                 | sow               | Plant a seed at current location                                                               |
+| [`ignite`](#Ignite)                       | `Dir -> Cmd Unit`                                                  | ignite            | Ignite a combustible item in the specified direction.                                          |
+| [`place`](#Place)                         | `Text -> Cmd Unit`                                                 | place             | Place an item at the current location.                                                         |
+| [`ping`](#Ping)                           | `Actor -> Cmd (Unit + (Int * Int))`                                | ping              | Obtain the relative location of another robot.                                                 |
+| [`give`](#Give)                           | `Actor -> Text -> Cmd Unit`                                        | give              | Give an item to another actor nearby.                                                          |
+| [`equip`](#Equip)                         | `Text -> Cmd Unit`                                                 | equip             | Equip a device on oneself.                                                                     |
+| [`unequip`](#Unequip)                     | `Text -> Cmd Unit`                                                 | unequip           | Unequip an equipped device, returning to inventory.                                            |
+| [`make`](#Make)                           | `Text -> Cmd Unit`                                                 | make              | Make an item using a recipe.                                                                   |
+| [`has`](#Has)                             | `Text -> Cmd Bool`                                                 |                   | Sense whether the robot has a given item in its inventory.                                     |
+| [`equipped`](#Equipped)                   | `Text -> Cmd Bool`                                                 |                   | Sense whether the robot has a specific device equipped.                                        |
+| [`count`](#Count)                         | `Text -> Cmd Int`                                                  | count             | Get the count of a given item in a robot's inventory.                                          |
+| [`drill`](#Drill)                         | `Dir -> Cmd (Unit + Text)`                                         | drill             | Drill through an entity.                                                                       |
+| [`use`](#Use)                             | `Text -> Dir -> Cmd (Unit + Text)`                                 |                   | Use one entity upon another.                                                                   |
+| [`build`](#Build)                         | `∀ a. {Cmd a} -> Cmd Actor`                                        | build             | Construct a new robot.                                                                         |
+| [`salvage`](#Salvage)                     | `Cmd Unit`                                                         | salvage           | Deconstruct an old robot.                                                                      |
+| [`reprogram`](#Reprogram)                 | `∀ a. Actor -> {Cmd a} -> Cmd Unit`                                | reprogram         | Reprogram another robot with a new command.                                                    |
+| [`say`](#Say)                             | `Text -> Cmd Unit`                                                 |                   | Emit a message.                                                                                |
+| [`listen`](#Listen)                       | `Cmd Text`                                                         | listen            | Listen for a message from other actors.                                                        |
+| [`log`](#Log)                             | `Text -> Cmd Unit`                                                 | log               | Log the string in the robot's logger.                                                          |
+| [`view`](#View)                           | `Actor -> Cmd Unit`                                                |                   | View the given actor.                                                                          |
+| [`appear`](#Appear)                       | `Text -> (Unit + Text) -> Cmd Unit`                                | appear            | Set how the robot is displayed.                                                                |
+| [`create`](#Create)                       | `Text -> Cmd Unit`                                                 | god               | Create an item out of thin air.                                                                |
+| [`halt`](#Halt)                           | `Actor -> Cmd Unit`                                                | halt              | Tell a robot to halt.                                                                          |
+| [`time`](#Time)                           | `Cmd Int`                                                          | time              | Get the current time.                                                                          |
+| [`scout`](#Scout)                         | `Dir -> Cmd Bool`                                                  | scout             | Detect whether a robot is within line-of-sight in a direction.                                 |
+| [`whereami`](#Whereami)                   | `Cmd (Int * Int)`                                                  | whereami          | Get the current x and y coordinates.                                                           |
+| [`locateme`](#LocateMe)                   | `Cmd (Text * (Int * Int))`                                         | locateme          | Get the current subworld and x, y coordinates.                                                 |
+| [`waypoint`](#Waypoint)                   | `Text -> Int -> Cmd (Int * (Int * Int))`                           | waypoint          | Get the x, y coordinates of a named waypoint, by index                                         |
+| [`structure`](#Structure)                 | `Text -> Int -> Cmd (Unit + (Int * (Int * Int)))`                  | structure         | Get the x, y coordinates of the southwest corner of a constructed structure, by name and index |
+| [`floorplan`](#Floorplan)                 | `Text -> Cmd (Int * Int)`                                          | floorplan         | Get the dimensions of a structure template                                                     |
+| [`hastag`](#HasTag)                       | `Text -> Text -> Cmd Bool`                                         | hastag            | Check whether the given entity has the given tag                                               |
+| [`tagmembers`](#TagMembers)               | `Text -> Int -> Cmd (Int * Text)`                                  | tagmembers        | Get the entities labeled by a tag.                                                             |
+| [`detect`](#Detect)                       | `Text -> ((Int * Int) * (Int * Int)) -> Cmd (Unit + (Int * Int))`  | detect            | Detect an entity within a rectangle.                                                           |
+| [`resonate`](#Resonate)                   | `Text -> ((Int * Int) * (Int * Int)) -> Cmd Int`                   | resonate          | Count specific entities within a rectangle.                                                    |
+| [`density`](#Density)                     | `((Int * Int) * (Int * Int)) -> Cmd Int`                           | density           | Count all entities within a rectangle.                                                         |
+| [`sniff`](#Sniff)                         | `Text -> Cmd Int`                                                  | sniff             | Determine distance to entity.                                                                  |
+| [`chirp`](#Chirp)                         | `Text -> Cmd Dir`                                                  | chirp             | Determine direction to entity.                                                                 |
+| [`watch`](#Watch)                         | `Dir -> Cmd Unit`                                                  | watch             | Interrupt `wait` upon location changes.                                                        |
+| [`surveil`](#Surveil)                     | `(Int * Int) -> Cmd Unit`                                          | god               | Interrupt `wait` upon (remote) location changes.                                               |
+| [`heading`](#Heading)                     | `Cmd Dir`                                                          | heading           | Get the current heading.                                                                       |
+| [`blocked`](#Blocked)                     | `Cmd Bool`                                                         | blocked           | See if the robot can move forward.                                                             |
+| [`scan`](#Scan)                           | `Dir -> Cmd (Unit + Text)`                                         | scan              | Scan a nearby location for entities.                                                           |
+| [`upload`](#Upload)                       | `Actor -> Cmd Unit`                                                | upload            | Upload a robot's known entities and log to another robot.                                      |
+| [`ishere`](#Ishere)                       | `Text -> Cmd Bool`                                                 | ishere            | See if a specific entity is in the current location.                                           |
+| [`isempty`](#Isempty)                     | `Cmd Bool`                                                         | isempty           | Check if the current location is empty.                                                        |
+| [`meet`](#Meet)                           | `Cmd (Unit + Actor)`                                               | meet              | Get a reference to a nearby actor, if there is one.                                            |
+| [`meetall`](#MeetAll)                     | `Cmd (rec l. Unit + (Actor * l))`                                  | meetall           | Return a list of all the nearby actors.                                                        |
+| [`whoami`](#Whoami)                       | `Cmd Text`                                                         | whoami            | Get the robot's display name.                                                                  |
+| [`setname`](#Setname)                     | `Text -> Cmd Unit`                                                 |                   | Set the robot's display name.                                                                  |
+| [`random`](#Random)                       | `Int -> Cmd Int`                                                   | random            | Get a uniformly random integer.                                                                |
+| [`run`](#Run)                             | `Text -> Cmd Unit`                                                 |                   | Run a program loaded from a file.                                                              |
+| [`return`](#Return)                       | `∀ a. a -> Cmd a`                                                  |                   | Make the value a result in `cmd`.                                                              |
+| [`try`](#Try)                             | `∀ a. {Cmd a} -> {Cmd a} -> Cmd a`                                 | try               | Execute a command, catching errors.                                                            |
+| [`swap`](#Swap)                           | `Text -> Cmd Text`                                                 | swap              | Swap placed entity with one in inventory.                                                      |
+| [`atomic`](#Atomic)                       | `∀ a. Cmd a -> Cmd a`                                              | atomic            | Execute a block of commands atomically.                                                        |
+| [`instant`](#Instant)                     | `∀ a. Cmd a -> Cmd a`                                              | god               | Execute a block of commands instantly.                                                         |
+| [`installkeyhandler`](#InstallKeyHandler) | `Text -> (Key -> Cmd Unit) -> Cmd Unit`                            | installkeyhandler | Install a keyboard input handler.                                                              |
+| [`teleport`](#Teleport)                   | `Actor -> (Int * Int) -> Cmd Unit`                                 | teleport          | Teleport a robot to the given location.                                                        |
+| [`warp`](#Warp)                           | `Actor -> (Text * (Int * Int)) -> Cmd Unit`                        | warp              | Relocate a robot to the given cosmic location.                                                 |
+| [`as`](#As)                               | `∀ a. Actor -> {Cmd a} -> Cmd a`                                   | god               | Hypothetically run a command as if you were another robot.                                     |
+| [`robotnamed`](#RobotNamed)               | `Text -> Cmd Actor`                                                | god               | Find an actor by name.                                                                         |
+| [`robotnumbered`](#RobotNumbered)         | `Int -> Cmd Actor`                                                 | god               | Find an actor by number.                                                                       |
+| [`knows`](#Knows)                         | `Text -> Cmd Bool`                                                 |                   | Check if the robot knows about an entity.                                                      |
 
 
 # Builtin functions
 
 These functions are evaluated immediately once they have enough arguments.
 
-| Syntax                    | Type                                            | Capability  | Description                                                    |
-|---------------------------|-------------------------------------------------|-------------|----------------------------------------------------------------|
-| [`self`](#Self)           | `Actor`                                         | whoami      | Get a reference to the current robot.                          |
-| [`parent`](#Parent)       | `Actor`                                         |             | Get a reference to the robot's parent.                         |
-| [`base`](#Base)           | `Actor`                                         |             | Get a reference to the base.                                   |
-| [`if`](#If)               | `∀ a. Bool -> {a} -> {a} -> a`                  | cond        | If-Then-Else function.                                         |
-| [`inl`](#Inl)             | `∀ a b. a -> (a + b)`                           | sum         | Put the value into the left component of a sum type.           |
-| [`inr`](#Inr)             | `∀ a b. b -> (a + b)`                           | sum         | Put the value into the right component of a sum type.          |
-| [`case`](#Case)           | `∀ a b c. (a + b) -> (a -> c) -> (b -> c) -> c` | sum         | Evaluate one of the given functions on a value of sum type.    |
-| [`fst`](#Fst)             | `∀ a b. (a * b) -> a`                           | prod        | Get the first value of a pair.                                 |
-| [`snd`](#Snd)             | `∀ a b. (a * b) -> b`                           | prod        | Get the second value of a pair.                                |
-| [`force`](#Force)         | `∀ a. {a} -> a`                                 |             | Force the evaluation of a delayed value.                       |
-| [`undefined`](#Undefined) | `∀ a. a`                                        |             | A value of any type, that is evaluated as error.               |
-| [`fail`](#Fail)           | `∀ a. Text -> a`                                |             | A value of any type, that is evaluated as error with message.  |
-| [`not`](#Not)             | `Bool -> Bool`                                  | negation    | Negate the boolean value.                                      |
-| [`format`](#Format)       | `∀ a. a -> Text`                                | format      | Turn an arbitrary value into a string.                         |
-| [`chars`](#Chars)         | `Text -> Int`                                   | charcount   | Counts the number of characters in the text.                   |
-| [`split`](#Split)         | `Int -> Text -> (Text * Text)`                  | split       | Split the text into two at given position.                     |
-| [`charat`](#CharAt)       | `Int -> Text -> Int`                            | code        | Get the character at a given index.                            |
-| [`tochar`](#ToChar)       | `Int -> Text`                                   | code        | Create a singleton `text` value from the given character code. |
-| [`key`](#Key)             | `Text -> Key`                                   | handleinput | Create a key value from a text description.                    |
+| Syntax                    | Type                                            | Capability | Description                                                    |
+|---------------------------|-------------------------------------------------|------------|----------------------------------------------------------------|
+| [`self`](#Self)           | `Actor`                                         | self       | Get a reference to the current robot.                          |
+| [`parent`](#Parent)       | `Actor`                                         |            | Get a reference to the robot's parent.                         |
+| [`base`](#Base)           | `Actor`                                         |            | Get a reference to the base.                                   |
+| [`if`](#If)               | `∀ a. Bool -> {a} -> {a} -> a`                  | if         | If-Then-Else function.                                         |
+| [`inl`](#Inl)             | `∀ a b. a -> (a + b)`                           | sum        | Put the value into the left component of a sum type.           |
+| [`inr`](#Inr)             | `∀ a b. b -> (a + b)`                           | sum        | Put the value into the right component of a sum type.          |
+| [`case`](#Case)           | `∀ a b c. (a + b) -> (a -> c) -> (b -> c) -> c` | sum        | Evaluate one of the given functions on a value of sum type.    |
+| [`fst`](#Fst)             | `∀ a b. (a * b) -> a`                           | prod       | Get the first value of a pair.                                 |
+| [`snd`](#Snd)             | `∀ a b. (a * b) -> b`                           | prod       | Get the second value of a pair.                                |
+| [`force`](#Force)         | `∀ a. {a} -> a`                                 |            | Force the evaluation of a delayed value.                       |
+| [`undefined`](#Undefined) | `∀ a. a`                                        |            | A value of any type, that is evaluated as error.               |
+| [`fail`](#Fail)           | `∀ a. Text -> a`                                |            | A value of any type, that is evaluated as error with message.  |
+| [`not`](#Not)             | `Bool -> Bool`                                  | not        | Negate the boolean value.                                      |
+| [`format`](#Format)       | `∀ a. a -> Text`                                | format     | Turn an arbitrary value into a string.                         |
+| [`chars`](#Chars)         | `Text -> Int`                                   | chars      | Counts the number of characters in the text.                   |
+| [`split`](#Split)         | `Int -> Text -> (Text * Text)`                  | split      | Split the text into two at given position.                     |
+| [`charat`](#CharAt)       | `Int -> Text -> Int`                            | charat     | Get the character at a given index.                            |
+| [`tochar`](#ToChar)       | `Int -> Text`                                   | tochar     | Create a singleton `text` value from the given character code. |
+| [`key`](#Key)             | `Text -> Key`                                   | key        | Create a key value from a text description.                    |
 
 
 # Operators
 
 | Syntax          | Type                        | Capability | Description                                                     |
 |-----------------|-----------------------------|------------|-----------------------------------------------------------------|
-| [`-`](#Neg)     | `Int -> Int`                | arith      | Negate the given integer value.                                 |
-| [`==`](#Eq)     | `∀ a. a -> a -> Bool`       | compare    | Check that the left value is equal to the right one.            |
-| [`!=`](#Neq)    | `∀ a. a -> a -> Bool`       | compare    | Check that the left value is not equal to the right one.        |
-| [`<`](#Lt)      | `∀ a. a -> a -> Bool`       | compare    | Check that the left value is lesser than the right one.         |
-| [`>`](#Gt)      | `∀ a. a -> a -> Bool`       | compare    | Check that the left value is greater than the right one.        |
-| [`<=`](#Leq)    | `∀ a. a -> a -> Bool`       | compare    | Check that the left value is lesser or equal to the right one.  |
-| [`>=`](#Geq)    | `∀ a. a -> a -> Bool`       | compare    | Check that the left value is greater or equal to the right one. |
-| [`\|\|`](#Or)   | `Bool -> Bool -> Bool`      | cond       | Logical or (true if either value is true).                      |
-| [`&&`](#And)    | `Bool -> Bool -> Bool`      | cond       | Logical and (true if both values are true).                     |
-| [`+`](#Add)     | `Int -> Int -> Int`         | arith      | Add the given integer values.                                   |
-| [`-`](#Sub)     | `Int -> Int -> Int`         | arith      | Subtract the given integer values.                              |
-| [`*`](#Mul)     | `Int -> Int -> Int`         | arith      | Multiply the given integer values.                              |
-| [`/`](#Div)     | `Int -> Int -> Int`         | arith      | Divide the left integer value by the right one, rounding down.  |
-| [`^`](#Exp)     | `Int -> Int -> Int`         | arith      | Raise the left integer value to the power of the right one.     |
-| [`++`](#Concat) | `Text -> Text -> Text`      | concat     | Concatenate the given strings.                                  |
+| [`-`](#Neg)     | `Int -> Int`                | neg        | Negate the given integer value.                                 |
+| [`==`](#Eq)     | `∀ a. a -> a -> Bool`       | ==         | Check that the left value is equal to the right one.            |
+| [`!=`](#Neq)    | `∀ a. a -> a -> Bool`       | !=         | Check that the left value is not equal to the right one.        |
+| [`<`](#Lt)      | `∀ a. a -> a -> Bool`       | <          | Check that the left value is lesser than the right one.         |
+| [`>`](#Gt)      | `∀ a. a -> a -> Bool`       | >          | Check that the left value is greater than the right one.        |
+| [`<=`](#Leq)    | `∀ a. a -> a -> Bool`       | <=         | Check that the left value is lesser or equal to the right one.  |
+| [`>=`](#Geq)    | `∀ a. a -> a -> Bool`       | >=         | Check that the left value is greater or equal to the right one. |
+| [`\|\|`](#Or)   | `Bool -> Bool -> Bool`      | \|\|       | Logical or (true if either value is true).                      |
+| [`&&`](#And)    | `Bool -> Bool -> Bool`      | &&         | Logical and (true if both values are true).                     |
+| [`+`](#Add)     | `Int -> Int -> Int`         | +          | Add the given integer values.                                   |
+| [`-`](#Sub)     | `Int -> Int -> Int`         | -          | Subtract the given integer values.                              |
+| [`*`](#Mul)     | `Int -> Int -> Int`         | *          | Multiply the given integer values.                              |
+| [`/`](#Div)     | `Int -> Int -> Int`         | /          | Divide the left integer value by the right one, rounding down.  |
+| [`^`](#Exp)     | `Int -> Int -> Int`         | ^          | Raise the left integer value to the power of the right one.     |
+| [`++`](#Concat) | `Text -> Text -> Text`      | ++         | Concatenate the given strings.                                  |
 | [`$`](#AppF)    | `∀ a b. (a -> b) -> a -> b` |            | Apply the function on the left to the value on the right.       |
 
 
@@ -152,7 +154,7 @@ Usually it is automatically inserted where needed, so you do not have to worry a
 
 - syntax: `wait`
 - type: `Int -> Cmd Unit`
-- required capabilities: timerel
+- required capabilities: wait
 
 Wait for a number of time steps.
 
@@ -234,7 +236,7 @@ Destination must not contain an entity.
 
 - syntax: `stride`
 - type: `Int -> Cmd Unit`
-- required capabilities: movemultiple
+- required capabilities: stride
 
 Move forward multiple steps.
 
@@ -540,7 +542,7 @@ Tell a robot to halt.
 
 - syntax: `time`
 - type: `Cmd Int`
-- required capabilities: timeabs
+- required capabilities: time
 
 Get the current time.
 
@@ -549,7 +551,7 @@ Get the current time.
 
 - syntax: `scout`
 - type: `Dir -> Cmd Bool`
-- required capabilities: recondir
+- required capabilities: scout
 
 Detect whether a robot is within line-of-sight in a direction.
 
@@ -562,9 +564,18 @@ Has a max range of 64 units.
 
 - syntax: `whereami`
 - type: `Cmd (Int * Int)`
-- required capabilities: senseloc
+- required capabilities: whereami
 
 Get the current x and y coordinates.
+
+
+## LocateMe
+
+- syntax: `locateme`
+- type: `Cmd (Text * (Int * Int))`
+- required capabilities: locateme
+
+Get the current subworld and x, y coordinates.
 
 
 ## Waypoint
@@ -601,7 +612,7 @@ A robot can use the count to know whether they have iterated over the full struc
 
 - syntax: `floorplan`
 - type: `Text -> Cmd (Int * Int)`
-- required capabilities: structure
+- required capabilities: floorplan
 
 Get the dimensions of a structure template
 
@@ -642,7 +653,7 @@ Item order is determined by definition sequence in the scenario file.
 
 - syntax: `detect`
 - type: `Text -> ((Int * Int) * (Int * Int)) -> Cmd (Unit + (Int * Int))`
-- required capabilities: detectloc
+- required capabilities: detect
 
 Detect an entity within a rectangle.
 
@@ -654,7 +665,7 @@ Locate the closest instance of a given entity within the rectangle specified by 
 
 - syntax: `resonate`
 - type: `Text -> ((Int * Int) * (Int * Int)) -> Cmd Int`
-- required capabilities: detectcount
+- required capabilities: resonate
 
 Count specific entities within a rectangle.
 
@@ -667,7 +678,7 @@ Counts the entities within the rectangle specified by opposite corners, relative
 
 - syntax: `density`
 - type: `((Int * Int) * (Int * Int)) -> Cmd Int`
-- required capabilities: detectcount
+- required capabilities: density
 
 Count all entities within a rectangle.
 
@@ -680,7 +691,7 @@ Counts the entities within the rectangle specified by opposite corners, relative
 
 - syntax: `sniff`
 - type: `Text -> Cmd Int`
-- required capabilities: detectdistance
+- required capabilities: sniff
 
 Determine distance to entity.
 
@@ -694,7 +705,7 @@ Has a max range of 256 units.
 
 - syntax: `chirp`
 - type: `Text -> Cmd Dir`
-- required capabilities: detectdirection
+- required capabilities: chirp
 
 Determine direction to entity.
 
@@ -709,7 +720,7 @@ Has a max range of 256 units.
 
 - syntax: `watch`
 - type: `Dir -> Cmd Unit`
-- required capabilities: wakeself
+- required capabilities: watch
 
 Interrupt `wait` upon location changes.
 
@@ -737,7 +748,7 @@ Supply absolute coordinates.
 
 - syntax: `heading`
 - type: `Cmd Dir`
-- required capabilities: orient
+- required capabilities: heading
 
 Get the current heading.
 
@@ -746,7 +757,7 @@ Get the current heading.
 
 - syntax: `blocked`
 - type: `Cmd Bool`
-- required capabilities: sensefront
+- required capabilities: blocked
 
 See if the robot can move forward.
 
@@ -768,7 +779,7 @@ If you can use sum types, you can also inspect the result directly.
 
 - syntax: `upload`
 - type: `Actor -> Cmd Unit`
-- required capabilities: scan
+- required capabilities: upload
 
 Upload a robot's known entities and log to another robot.
 
@@ -777,7 +788,7 @@ Upload a robot's known entities and log to another robot.
 
 - syntax: `ishere`
 - type: `Text -> Cmd Bool`
-- required capabilities: sensehere
+- required capabilities: ishere
 
 See if a specific entity is in the current location.
 
@@ -786,7 +797,7 @@ See if a specific entity is in the current location.
 
 - syntax: `isempty`
 - type: `Cmd Bool`
-- required capabilities: sensehere
+- required capabilities: isempty
 
 Check if the current location is empty.
 
@@ -808,7 +819,7 @@ Get a reference to a nearby actor, if there is one.
 
 - syntax: `meetall`
 - type: `Cmd (rec l. Unit + (Actor * l))`
-- required capabilities: meet
+- required capabilities: meetall
 
 Return a list of all the nearby actors.
 
@@ -911,7 +922,7 @@ Like `atomic`, but with no restriction on program size.
 
 - syntax: `installkeyhandler`
 - type: `Text -> (Key -> Cmd Unit) -> Cmd Unit`
-- required capabilities: handleinput
+- required capabilities: installkeyhandler
 
 Install a keyboard input handler.
 
@@ -927,6 +938,15 @@ The second argument is a function to handle keyboard inputs.
 - required capabilities: teleport
 
 Teleport a robot to the given location.
+
+
+## Warp
+
+- syntax: `warp`
+- type: `Actor -> (Text * (Int * Int)) -> Cmd Unit`
+- required capabilities: warp
+
+Relocate a robot to the given cosmic location.
 
 
 ## As
@@ -969,7 +989,7 @@ Check if the robot knows about an entity.
 
 - syntax: `self`
 - type: `Actor`
-- required capabilities: whoami
+- required capabilities: self
 
 Get a reference to the current robot.
 
@@ -996,7 +1016,7 @@ Get a reference to the base.
 
 - syntax: `if`
 - type: `∀ a. Bool -> {a} -> {a} -> a`
-- required capabilities: cond
+- required capabilities: if
 
 If-Then-Else function.
 
@@ -1080,7 +1100,7 @@ A value of any type, that is evaluated as error with message.
 
 - syntax: `not`
 - type: `Bool -> Bool`
-- required capabilities: negation
+- required capabilities: not
 
 Negate the boolean value.
 
@@ -1098,7 +1118,7 @@ Turn an arbitrary value into a string.
 
 - syntax: `chars`
 - type: `Text -> Int`
-- required capabilities: charcount
+- required capabilities: chars
 
 Counts the number of characters in the text.
 
@@ -1121,7 +1141,7 @@ So split can be used to undo concatenation if you know the length of the origina
 
 - syntax: `charat`
 - type: `Int -> Text -> Int`
-- required capabilities: code
+- required capabilities: charat
 
 Get the character at a given index.
 
@@ -1134,7 +1154,7 @@ Throws an exception if given an out-of-bounds index.
 
 - syntax: `tochar`
 - type: `Int -> Text`
-- required capabilities: code
+- required capabilities: tochar
 
 Create a singleton `text` value from the given character code.
 
@@ -1146,7 +1166,7 @@ That is, `chars (toChar c) == 1` and `charAt 0 (toChar c) == c`.
 
 - syntax: `key`
 - type: `Text -> Key`
-- required capabilities: handleinput
+- required capabilities: key
 
 Create a key value from a text description.
 
@@ -1160,7 +1180,7 @@ Which key combinations are actually possible to type may vary by keyboard and te
 
 - syntax: `-`
 - type: `Int -> Int`
-- required capabilities: arith
+- required capabilities: neg
 
 Negate the given integer value.
 
@@ -1169,7 +1189,7 @@ Negate the given integer value.
 
 - syntax: `==`
 - type: `∀ a. a -> a -> Bool`
-- required capabilities: compare
+- required capabilities: ==
 
 Check that the left value is equal to the right one.
 
@@ -1178,7 +1198,7 @@ Check that the left value is equal to the right one.
 
 - syntax: `!=`
 - type: `∀ a. a -> a -> Bool`
-- required capabilities: compare
+- required capabilities: !=
 
 Check that the left value is not equal to the right one.
 
@@ -1187,7 +1207,7 @@ Check that the left value is not equal to the right one.
 
 - syntax: `<`
 - type: `∀ a. a -> a -> Bool`
-- required capabilities: compare
+- required capabilities: <
 
 Check that the left value is lesser than the right one.
 
@@ -1196,7 +1216,7 @@ Check that the left value is lesser than the right one.
 
 - syntax: `>`
 - type: `∀ a. a -> a -> Bool`
-- required capabilities: compare
+- required capabilities: >
 
 Check that the left value is greater than the right one.
 
@@ -1205,7 +1225,7 @@ Check that the left value is greater than the right one.
 
 - syntax: `<=`
 - type: `∀ a. a -> a -> Bool`
-- required capabilities: compare
+- required capabilities: <=
 
 Check that the left value is lesser or equal to the right one.
 
@@ -1214,7 +1234,7 @@ Check that the left value is lesser or equal to the right one.
 
 - syntax: `>=`
 - type: `∀ a. a -> a -> Bool`
-- required capabilities: compare
+- required capabilities: >=
 
 Check that the left value is greater or equal to the right one.
 
@@ -1223,7 +1243,7 @@ Check that the left value is greater or equal to the right one.
 
 - syntax: `||`
 - type: `Bool -> Bool -> Bool`
-- required capabilities: cond
+- required capabilities: ||
 
 Logical or (true if either value is true).
 
@@ -1232,7 +1252,7 @@ Logical or (true if either value is true).
 
 - syntax: `&&`
 - type: `Bool -> Bool -> Bool`
-- required capabilities: cond
+- required capabilities: &&
 
 Logical and (true if both values are true).
 
@@ -1241,7 +1261,7 @@ Logical and (true if both values are true).
 
 - syntax: `+`
 - type: `Int -> Int -> Int`
-- required capabilities: arith
+- required capabilities: +
 
 Add the given integer values.
 
@@ -1250,7 +1270,7 @@ Add the given integer values.
 
 - syntax: `-`
 - type: `Int -> Int -> Int`
-- required capabilities: arith
+- required capabilities: -
 
 Subtract the given integer values.
 
@@ -1259,7 +1279,7 @@ Subtract the given integer values.
 
 - syntax: `*`
 - type: `Int -> Int -> Int`
-- required capabilities: arith
+- required capabilities: *
 
 Multiply the given integer values.
 
@@ -1268,7 +1288,7 @@ Multiply the given integer values.
 
 - syntax: `/`
 - type: `Int -> Int -> Int`
-- required capabilities: arith
+- required capabilities: /
 
 Divide the left integer value by the right one, rounding down.
 
@@ -1277,7 +1297,7 @@ Divide the left integer value by the right one, rounding down.
 
 - syntax: `^`
 - type: `Int -> Int -> Int`
-- required capabilities: arith
+- required capabilities: ^
 
 Raise the left integer value to the power of the right one.
 
@@ -1286,7 +1306,7 @@ Raise the left integer value to the power of the right one.
 
 - syntax: `++`
 - type: `Text -> Text -> Text`
-- required capabilities: concat
+- required capabilities: ++
 
 Concatenate the given strings.
 
