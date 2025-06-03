@@ -47,11 +47,8 @@ If you notice this page is out-of-date, instead of editing it, you can help by r
 | [`scout`](#Scout)                         | `Dir -> Cmd Bool`                                                  | scout             | Detect whether a robot is within line-of-sight in a direction.                                 |
 | [`whereami`](#Whereami)                   | `Cmd (Int * Int)`                                                  | whereami          | Get the current x and y coordinates.                                                           |
 | [`locateme`](#LocateMe)                   | `Cmd (Text * (Int * Int))`                                         | locateme          | Get the current subworld and x, y coordinates.                                                 |
-| [`waypoint`](#Waypoint)                   | `Text -> Int -> Cmd (Int * (Int * Int))`                           | waypoint          | Get the x, y coordinates of a named waypoint, by index                                         |
-| [`structure`](#Structure)                 | `Text -> Int -> Cmd (Unit + (Int * (Int * Int)))`                  | structure         | Get the x, y coordinates of the southwest corner of a constructed structure, by name and index |
+| [`structures`](#Structures)               | `Text -> Cmd (rec l. Unit + ((Int * Int) * l))`                    | structures        | Get the x, y coordinates of the southwest corner of all constructed structures of a given name |
 | [`floorplan`](#Floorplan)                 | `Text -> Cmd (Int * Int)`                                          | floorplan         | Get the dimensions of a structure template                                                     |
-| [`hastag`](#HasTag)                       | `Text -> Text -> Cmd Bool`                                         | hastag            | Check whether the given entity has the given tag                                               |
-| [`tagmembers`](#TagMembers)               | `Text -> Int -> Cmd (Int * Text)`                                  | tagmembers        | Get the entities labeled by a tag.                                                             |
 | [`detect`](#Detect)                       | `Text -> ((Int * Int) * (Int * Int)) -> Cmd (Unit + (Int * Int))`  | detect            | Detect an entity within a rectangle.                                                           |
 | [`resonate`](#Resonate)                   | `Text -> ((Int * Int) * (Int * Int)) -> Cmd Int`                   | resonate          | Count specific entities within a rectangle.                                                    |
 | [`density`](#Density)                     | `((Int * Int) * (Int * Int)) -> Cmd Int`                           | density           | Count all entities within a rectangle.                                                         |
@@ -71,8 +68,10 @@ If you notice this page is out-of-date, instead of editing it, you can help by r
 | [`setname`](#Setname)                     | `Text -> Cmd Unit`                                                 |                   | Set the robot's display name.                                                                  |
 | [`random`](#Random)                       | `Int -> Cmd Int`                                                   | random            | Get a uniformly random integer.                                                                |
 | [`run`](#Run)                             | `Text -> Cmd Unit`                                                 |                   | Run a program loaded from a file.                                                              |
-| [`return`](#Return)                       | `∀ a. a -> Cmd a`                                                  |                   | Make the value a result in `cmd`.                                                              |
+| [`pure`](#Pure)                           | `∀ a. a -> Cmd a`                                                  |                   | Create a pure `Cmd a`{=type} computation that yields the given value.                          |
 | [`try`](#Try)                             | `∀ a. {Cmd a} -> {Cmd a} -> Cmd a`                                 | try               | Execute a command, catching errors.                                                            |
+| [`print`](#Print)                         | `Text -> Text -> Cmd Text`                                         | print             | Print text onto an entity.                                                                     |
+| [`erase`](#Erase)                         | `Text -> Cmd Text`                                                 | erase             | Erase an entity.                                                                               |
 | [`swap`](#Swap)                           | `Text -> Cmd Text`                                                 | swap              | Swap placed entity with one in inventory.                                                      |
 | [`atomic`](#Atomic)                       | `∀ a. Cmd a -> Cmd a`                                              | atomic            | Execute a block of commands atomically.                                                        |
 | [`instant`](#Instant)                     | `∀ a. Cmd a -> Cmd a`                                              | god               | Execute a block of commands instantly.                                                         |
@@ -89,27 +88,30 @@ If you notice this page is out-of-date, instead of editing it, you can help by r
 
 These functions are evaluated immediately once they have enough arguments.
 
-| Syntax                    | Type                                            | Capability | Description                                                    |
-|---------------------------|-------------------------------------------------|------------|----------------------------------------------------------------|
-| [`self`](#Self)           | `Actor`                                         | self       | Get a reference to the current robot.                          |
-| [`parent`](#Parent)       | `Actor`                                         |            | Get a reference to the robot's parent.                         |
-| [`base`](#Base)           | `Actor`                                         |            | Get a reference to the base.                                   |
-| [`if`](#If)               | `∀ a. Bool -> {a} -> {a} -> a`                  | if         | If-Then-Else function.                                         |
-| [`inl`](#Inl)             | `∀ a b. a -> (a + b)`                           | sum        | Put the value into the left component of a sum type.           |
-| [`inr`](#Inr)             | `∀ a b. b -> (a + b)`                           | sum        | Put the value into the right component of a sum type.          |
-| [`case`](#Case)           | `∀ a b c. (a + b) -> (a -> c) -> (b -> c) -> c` | sum        | Evaluate one of the given functions on a value of sum type.    |
-| [`fst`](#Fst)             | `∀ a b. (a * b) -> a`                           | prod       | Get the first value of a pair.                                 |
-| [`snd`](#Snd)             | `∀ a b. (a * b) -> b`                           | prod       | Get the second value of a pair.                                |
-| [`force`](#Force)         | `∀ a. {a} -> a`                                 |            | Force the evaluation of a delayed value.                       |
-| [`undefined`](#Undefined) | `∀ a. a`                                        |            | A value of any type, that is evaluated as error.               |
-| [`fail`](#Fail)           | `∀ a. Text -> a`                                |            | A value of any type, that is evaluated as error with message.  |
-| [`not`](#Not)             | `Bool -> Bool`                                  | not        | Negate the boolean value.                                      |
-| [`format`](#Format)       | `∀ a. a -> Text`                                | format     | Turn an arbitrary value into a string.                         |
-| [`chars`](#Chars)         | `Text -> Int`                                   | chars      | Counts the number of characters in the text.                   |
-| [`split`](#Split)         | `Int -> Text -> (Text * Text)`                  | split      | Split the text into two at given position.                     |
-| [`charat`](#CharAt)       | `Int -> Text -> Int`                            | charat     | Get the character at a given index.                            |
-| [`tochar`](#ToChar)       | `Int -> Text`                                   | tochar     | Create a singleton `text` value from the given character code. |
-| [`key`](#Key)             | `Text -> Key`                                   | key        | Create a key value from a text description.                    |
+| Syntax                      | Type                                            | Capability | Description                                                    |
+|-----------------------------|-------------------------------------------------|------------|----------------------------------------------------------------|
+| [`waypoints`](#Waypoints)   | `Text -> (rec l. Unit + ((Int * Int) * l))`     | waypoints  | Get the list of x, y coordinates of a named waypoint           |
+| [`hastag`](#HasTag)         | `Text -> Text -> Bool`                          | hastag     | Check whether the given entity has the given tag               |
+| [`tagmembers`](#TagMembers) | `Text -> (rec l. Unit + (Text * l))`            | tagmembers | Get the entities labeled by a tag.                             |
+| [`self`](#Self)             | `Actor`                                         | self       | Get a reference to the current robot.                          |
+| [`parent`](#Parent)         | `Actor`                                         |            | Get a reference to the robot's parent.                         |
+| [`base`](#Base)             | `Actor`                                         |            | Get a reference to the base.                                   |
+| [`if`](#If)                 | `∀ a. Bool -> {a} -> {a} -> a`                  | if         | If-Then-Else function.                                         |
+| [`inl`](#Inl)               | `∀ a b. a -> (a + b)`                           | sum        | Put the value into the left component of a sum type.           |
+| [`inr`](#Inr)               | `∀ a b. b -> (a + b)`                           | sum        | Put the value into the right component of a sum type.          |
+| [`case`](#Case)             | `∀ a b c. (a + b) -> (a -> c) -> (b -> c) -> c` | sum        | Evaluate one of the given functions on a value of sum type.    |
+| [`match`](#Match)           | `∀ a b c. (a * b) -> (a -> b -> c) -> c`        | prod       | Do something with both components of a pair.                   |
+| [`force`](#Force)           | `∀ a. {a} -> a`                                 |            | Force the evaluation of a delayed value.                       |
+| [`undefined`](#Undefined)   | `∀ a. a`                                        |            | A value of any type, that is evaluated as error.               |
+| [`fail`](#Fail)             | `∀ a. Text -> a`                                |            | A value of any type, that is evaluated as error with message.  |
+| [`not`](#Not)               | `Bool -> Bool`                                  | not        | Negate the boolean value.                                      |
+| [`format`](#Format)         | `∀ a. a -> Text`                                | format     | Turn an arbitrary value into a string.                         |
+| [`read`](#Read)             | `∀ a. Type -> Text -> a`                        | read       | Try to read a string into a value of the expected type.        |
+| [`chars`](#Chars)           | `Text -> Int`                                   | chars      | Counts the number of characters in the text.                   |
+| [`split`](#Split)           | `Int -> Text -> (Text * Text)`                  | split      | Split the text into two at given position.                     |
+| [`charat`](#CharAt)         | `Int -> Text -> Int`                            | charat     | Get the character at a given index.                            |
+| [`tochar`](#ToChar)         | `Int -> Text`                                   | tochar     | Create a singleton `text` value from the given character code. |
+| [`key`](#Key)               | `Text -> Key`                                   | key        | Create a key value from a text description.                    |
 
 
 # Operators
@@ -412,7 +414,7 @@ The `drill` command may return the name of an entity added to your inventory.
 Use one entity upon another.
 
 Which entities you can `use` with others depends on the available recipes.
-The object being used must be a 'required' entity in a recipe.
+The object being used must be a 'stocked' entity in a recipe.
 
 
 
@@ -578,33 +580,15 @@ Get the current x and y coordinates.
 Get the current subworld and x, y coordinates.
 
 
-## Waypoint
+## Structures
 
-- syntax: `waypoint`
-- type: `Text -> Int -> Cmd (Int * (Int * Int))`
-- required capabilities: waypoint
+- syntax: `structures`
+- type: `Text -> Cmd (rec l. Unit + ((Int * Int) * l))`
+- required capabilities: structures
 
-Get the x, y coordinates of a named waypoint, by index
+Get the x, y coordinates of the southwest corner of all constructed structures of a given name
 
-Return only the waypoints in the same subworld as the calling robot.
-Since waypoint names can have plural multiplicity, returns a tuple of (count, (x, y)).
-The supplied index will be wrapped automatically, modulo the waypoint count.
-A robot can use the count to know whether they have iterated over the full waypoint circuit.
-
-
-
-## Structure
-
-- syntax: `structure`
-- type: `Text -> Int -> Cmd (Unit + (Int * (Int * Int)))`
-- required capabilities: structure
-
-Get the x, y coordinates of the southwest corner of a constructed structure, by name and index
-
-The outermost type of the return value indicates whether any structure of such name exists.
-Since structures can have multiple occurrences, returns a tuple of (count, (x, y)).
-The supplied index will be wrapped automatically, modulo the structure count.
-A robot can use the count to know whether they have iterated over the full structure list.
+Since structures can have multiple occurrences, returns a list of (x, y) coordinates.
 
 
 
@@ -618,34 +602,6 @@ Get the dimensions of a structure template
 
 Returns a tuple of (width, height) for the structure of the requested name.
 Yields an error if the supplied string is not the name of a structure.
-
-
-
-## HasTag
-
-- syntax: `hastag`
-- type: `Text -> Text -> Cmd Bool`
-- required capabilities: hastag
-
-Check whether the given entity has the given tag
-
-Returns true if the first argument is an entity that is labeled by the tag in the second argument.
-Yields an error if the first argument is not a valid entity.
-
-
-
-## TagMembers
-
-- syntax: `tagmembers`
-- type: `Text -> Int -> Cmd (Int * Text)`
-- required capabilities: tagmembers
-
-Get the entities labeled by a tag.
-
-Returns a tuple of (member count, entity).
-The supplied index will be wrapped automatically, modulo the member count.
-A robot can use the count to know whether they have iterated over the full list.
-Item order is determined by definition sequence in the scenario file.
 
 
 
@@ -863,13 +819,13 @@ The random integer will be chosen from the range 0 to n-1, exclusive of the argu
 Run a program loaded from a file.
 
 
-## Return
+## Pure
 
-- syntax: `return`
+- syntax: `pure`
 - type: `∀ a. a -> Cmd a`
 
 
-Make the value a result in `cmd`.
+Create a pure `Cmd a`{=type} computation that yields the given value.
 
 
 ## Try
@@ -879,6 +835,35 @@ Make the value a result in `cmd`.
 - required capabilities: try
 
 Execute a command, catching errors.
+
+
+## Print
+
+- syntax: `print`
+- type: `Text -> Text -> Cmd Text`
+- required capabilities: print
+
+Print text onto an entity.
+
+`print p txt` Consumes one printable `p` entity from your inventory, and produces an entity
+whose name is concatenated with a colon and the given text.
+In conjunction with `format`, this can be used to print values onto entities such as `paper`{=entity}
+and give them to other robots, which can reconstitute the values with `read`.
+
+
+
+## Erase
+
+- syntax: `erase`
+- type: `Text -> Cmd Text`
+- required capabilities: erase
+
+Erase an entity.
+
+Consumes the named printable entity from your inventory, which must have something
+printed on it, and produces an erased entity.  This can be used to undo
+the effects of a `print` command.
+
 
 
 ## Swap
@@ -985,6 +970,45 @@ Find an actor by number.
 Check if the robot knows about an entity.
 
 
+## Waypoints
+
+- syntax: `waypoints`
+- type: `Text -> (rec l. Unit + ((Int * Int) * l))`
+- required capabilities: waypoints
+
+Get the list of x, y coordinates of a named waypoint
+
+Returns only the waypoints in the same subworld as the calling robot.
+Since waypoint names can have plural multiplicity, returns a list of (x, y) coordinates).
+
+
+
+## HasTag
+
+- syntax: `hastag`
+- type: `Text -> Text -> Bool`
+- required capabilities: hastag
+
+Check whether the given entity has the given tag
+
+Returns true if the first argument is an entity that is labeled by the tag in the second argument.
+Yields an error if the first argument is not a valid entity.
+
+
+
+## TagMembers
+
+- syntax: `tagmembers`
+- type: `Text -> (rec l. Unit + (Text * l))`
+- required capabilities: tagmembers
+
+Get the entities labeled by a tag.
+
+Returns a list of all entities with the given tag.
+The order of the list is determined by the definition sequence in the scenario file.
+
+
+
 ## Self
 
 - syntax: `self`
@@ -1051,22 +1075,13 @@ Put the value into the right component of a sum type.
 Evaluate one of the given functions on a value of sum type.
 
 
-## Fst
+## Match
 
-- syntax: `fst`
-- type: `∀ a b. (a * b) -> a`
+- syntax: `match`
+- type: `∀ a b c. (a * b) -> (a -> b -> c) -> c`
 - required capabilities: prod
 
-Get the first value of a pair.
-
-
-## Snd
-
-- syntax: `snd`
-- type: `∀ a b. (a * b) -> b`
-- required capabilities: prod
-
-Get the second value of a pair.
+Do something with both components of a pair.
 
 
 ## Force
@@ -1112,6 +1127,15 @@ Negate the boolean value.
 - required capabilities: format
 
 Turn an arbitrary value into a string.
+
+
+## Read
+
+- syntax: `read`
+- type: `∀ a. Type -> Text -> a`
+- required capabilities: read
+
+Try to read a string into a value of the expected type.
 
 
 ## Chars
@@ -1320,7 +1344,5 @@ Concatenate the given strings.
 Apply the function on the left to the value on the right.
 
 This operator is useful to avoid nesting parentheses.
-For exaple:
+For example:
 `f $ g $ h x = f (g (h x))`
-
-

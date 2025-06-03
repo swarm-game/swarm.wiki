@@ -6,136 +6,132 @@ This is a quick-overview table of entities - click the name for detailed descrip
 
 *) As a note, most entities have the Pickable property, so we show it in a separate column.
 
-| ?    | Name                                                          | Capabilities                     | Properties*                   | Pickable                      |
-|------|---------------------------------------------------------------|----------------------------------|-------------------------------|-------------------------------|
-| `3`  | [3D printer](#3D-printer)                                     | build                            |                               | :heavy_check_mark:            |
-| `±`  | [ADT calculator](#ADT-calculator)                             | arith, sum, prod                 |                               | :heavy_check_mark:            |
-| `g`  | [Elmer's glue](#Elmer's-glue)                                 | concat                           |                               | :heavy_check_mark:            |
-| `G`  | [GPS receiver](#GPS-receiver)                                 | senseloc                         |                               | :heavy_check_mark:            |
-| `Ю`  | [I/O cable](#I/O-cable)                                       |                                  |                               | :heavy_check_mark:            |
-| `$`  | [LaTeX](#LaTeX)                                               |                                  | Growable                      | :heavy_check_mark:            |
-| `L`  | [Linux](#Linux)                                               |                                  |                               | :heavy_check_mark:            |
-| `P`  | [PhD thesis](#PhD-thesis)                                     |                                  |                               | :heavy_check_mark:            |
-| `Y`  | [antenna](#antenna)                                           | meet                             |                               | :heavy_check_mark:            |
-| `#`  | [ash](#ash)                                                   |                                  |                               | :heavy_check_mark:            |
-| `A`  | [atomic vector plotter](#atomic-vector-plotter)               |                                  |                               | :heavy_check_mark:            |
-| `B`  | [beaglepuss](#beaglepuss)                                     | appear                           |                               | :heavy_check_mark:            |
-| `#`  | [big furnace](#big-furnace)                                   |                                  |                               | :heavy_check_mark:            |
-| `M`  | [big motor](#big-motor)                                       |                                  |                               | :heavy_check_mark:            |
-| `B`  | [binoculars](#binoculars)                                     | recondir                         |                               | :heavy_check_mark:            |
-| `0`  | [bit (0)](#bit-(0))                                           |                                  | Growable                      | :heavy_check_mark:            |
-| `1`  | [bit (1)](#bit-(1))                                           |                                  | Growable                      | :heavy_check_mark:            |
-| `₿`  | [bitcoin](#bitcoin)                                           | random                           |                               | :heavy_check_mark:            |
-| `B`  | [blueprint](#blueprint)                                       | structure                        |                               | :heavy_check_mark:            |
-| `w`  | [board](#board)                                               |                                  | Combustible                   | :heavy_check_mark:            |
-| `B`  | [boat](#boat)                                                 | float                            |                               | :heavy_check_mark:            |
-| `@`  | [boulder](#boulder)                                           |                                  | Unwalkable                    | :negative_squared_cross_mark: |
-| `□`  | [box](#box)                                                   |                                  |                               | :heavy_check_mark:            |
-| `y`  | [branch](#branch)                                             |                                  |                               | :heavy_check_mark:            |
-| `y`  | [branch predictor](#branch-predictor)                         | cond                             |                               | :heavy_check_mark:            |
-| `+`  | [calculator](#calculator)                                     | arith                            |                               | :heavy_check_mark:            |
-| `C`  | [caliper](#caliper)                                           | charcount                        |                               | :heavy_check_mark:            |
-| `@`  | [camera](#camera)                                             |                                  |                               | :heavy_check_mark:            |
-| `#`  | [circuit](#circuit)                                           |                                  |                               | :heavy_check_mark:            |
-| `0`  | [clock](#clock)                                               | timeabs, timerel                 |                               | :heavy_check_mark:            |
-| `>`  | [comparator](#comparator)                                     | compare                          |                               | :heavy_check_mark:            |
-| `N`  | [compass](#compass)                                           | orient                           |                               | :heavy_check_mark:            |
-| `Å`  | [copper mine](#copper-mine)                                   |                                  |                               | :negative_squared_cross_mark: |
-| `C`  | [copper ore](#copper-ore)                                     |                                  |                               | :heavy_check_mark:            |
-| `I`  | [copper pipe](#copper-pipe)                                   |                                  |                               | :heavy_check_mark:            |
-| `\|` | [copper wire](#copper-wire)                                   |                                  |                               | :heavy_check_mark:            |
-| `i`  | [cotton](#cotton)                                             |                                  | Growable, Combustible         | :heavy_check_mark:            |
-| `C`  | [counter](#counter)                                           | count                            |                               | :heavy_check_mark:            |
-| `u`  | [cup of tea](#cup-of-tea)                                     |                                  |                               | :heavy_check_mark:            |
-| `C`  | [curry](#curry)                                               |                                  |                               | :heavy_check_mark:            |
-| `O`  | [decoder ring](#decoder-ring)                                 | code                             |                               | :heavy_check_mark:            |
-| `Å`  | [deep mine](#deep-mine)                                       |                                  |                               | :negative_squared_cross_mark: |
-| `*`  | [detonator](#detonator)                                       | selfdestruct                     |                               | :heavy_check_mark:            |
-| `D`  | [dictionary](#dictionary)                                     | env                              |                               | :heavy_check_mark:            |
-| `┬`  | [down and horizontal wall](#down-and-horizontal-wall)         |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `/`  | [dozer blade](#dozer-blade)                                   | push                             |                               | :heavy_check_mark:            |
-| `!`  | [drill](#drill)                                               | drill                            |                               | :heavy_check_mark:            |
-| `!`  | [drill bit](#drill-bit)                                       |                                  |                               | :heavy_check_mark:            |
-| `≪`  | [fast grabber](#fast-grabber)                                 | grab, place, give, atomic, swap  |                               | :heavy_check_mark:            |
-| `§`  | [flash memory](#flash-memory)                                 | reprogram                        |                               | :heavy_check_mark:            |
-| `*`  | [flower](#flower)                                             |                                  | Growable                      | :heavy_check_mark:            |
-| `#`  | [furnace](#furnace)                                           |                                  |                               | :heavy_check_mark:            |
-| `□`  | [glass](#glass)                                               |                                  |                               | :heavy_check_mark:            |
-| `•`  | [gold](#gold)                                                 |                                  |                               | :heavy_check_mark:            |
-| `©`  | [gold coin](#gold-coin)                                       |                                  |                               | :heavy_check_mark:            |
-| `<`  | [grabber](#grabber)                                           | grab, place, give                |                               | :heavy_check_mark:            |
-| `?`  | [halting oracle](#halting-oracle)                             | halt                             |                               | :heavy_check_mark:            |
-| `h`  | [handle](#handle)                                             | setname                          |                               | :heavy_check_mark:            |
-| `≤`  | [harvester](#harvester)                                       | grab, harvest, place             |                               | :heavy_check_mark:            |
-| `@`  | [hearing aid](#hearing-aid)                                   | listen                           |                               | :heavy_check_mark:            |
-| `─`  | [horizontal wall](#horizontal-wall)                           |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `8`  | [hourglass](#hourglass)                                       | timerel                          |                               | :heavy_check_mark:            |
-| `∞`  | [hyperloop](#hyperloop)                                       | arith, sum, prod, rectype        |                               | :heavy_check_mark:            |
-| `I`  | [infinite improbability drive](#infinite-improbability-drive) | teleport                         |                               | :heavy_check_mark:            |
-| `*`  | [iron gear](#iron-gear)                                       |                                  |                               | :heavy_check_mark:            |
-| `Å`  | [iron mine](#iron-mine)                                       |                                  |                               | :negative_squared_cross_mark: |
-| `F`  | [iron ore](#iron-ore)                                         |                                  |                               | :heavy_check_mark:            |
-| `■`  | [iron plate](#iron-plate)                                     |                                  |                               | :heavy_check_mark:            |
-| `k`  | [key](#key)                                                   |                                  |                               | :heavy_check_mark:            |
-| `K`  | [keyboard](#keyboard)                                         | handleinput                      |                               | :heavy_check_mark:            |
-| `λ`  | [lambda](#lambda)                                             | lambda                           | Growable                      | :heavy_check_mark:            |
-| `┤`  | [left and vertical wall](#left-and-vertical-wall)             |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `O`  | [lens](#lens)                                                 |                                  |                               | :heavy_check_mark:            |
-| `Ж`  | [life support system](#life-support-system)                   |                                  |                               | :heavy_check_mark:            |
-| `t`  | [linotype](#linotype)                                         | format                           |                               | :heavy_check_mark:            |
-| `o`  | [lodestone](#lodestone)                                       | negation                         |                               | :heavy_check_mark:            |
-| `l`  | [log](#log)                                                   |                                  | Combustible                   | :heavy_check_mark:            |
-| `l`  | [logger](#logger)                                             | log                              |                               | :heavy_check_mark:            |
-| `└`  | [lower left corner](#lower-left-corner)                       |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `┘`  | [lower right corner](#lower-right-corner)                     |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `!`  | [metal drill](#metal-drill)                                   | drill                            |                               | :heavy_check_mark:            |
-| `U`  | [mirror](#mirror)                                             | whoami                           |                               | :heavy_check_mark:            |
-| `M`  | [mithril](#mithril)                                           |                                  |                               | :heavy_check_mark:            |
-| `A`  | [mountain](#mountain)                                         |                                  | Unwalkable, Opaque            | :negative_squared_cross_mark: |
-| `Å`  | [mountain tunnel](#mountain-tunnel)                           |                                  |                               | :negative_squared_cross_mark: |
-| `#`  | [net](#net)                                                   | try                              |                               | :heavy_check_mark:            |
-| `N`  | [olfactometer](#olfactometer)                                 | detectdistance                   |                               | :heavy_check_mark:            |
-| `■`  | [paper](#paper)                                               |                                  | Combustible                   | :heavy_check_mark:            |
-| `.`  | [pixel (B)](#pixel-(B))                                       |                                  | Growable                      | :heavy_check_mark:            |
-| `.`  | [pixel (G)](#pixel-(G))                                       |                                  | Growable                      | :heavy_check_mark:            |
-| `.`  | [pixel (R)](#pixel-(R))                                       |                                  | Growable                      | :heavy_check_mark:            |
-| `.`  | [quantum dot](#quantum-dot)                                   |                                  |                               | :heavy_check_mark:            |
-| `Q`  | [quartz](#quartz)                                             |                                  |                               | :heavy_check_mark:            |
-| `Å`  | [quartz mine](#quartz-mine)                                   |                                  |                               | :negative_squared_cross_mark: |
-| `├`  | [right and vertical wall](#right-and-vertical-wall)           |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `o`  | [rock](#rock)                                                 |                                  |                               | :heavy_check_mark:            |
-| `R`  | [rolex](#rolex)                                               | wakeself, timerel                |                               | :heavy_check_mark:            |
-| `%`  | [rubber](#rubber)                                             |                                  |                               | :heavy_check_mark:            |
-| `O`  | [rubber band](#rubber-band)                                   | atomic                           |                               | :heavy_check_mark:            |
-| `█`  | [sand](#sand)                                                 |                                  |                               | :heavy_check_mark:            |
-| `$`  | [scanner](#scanner)                                           | sensefront, sensehere, scan      |                               | :heavy_check_mark:            |
-| `S`  | [silicon](#silicon)                                           |                                  |                               | :heavy_check_mark:            |
-| `•`  | [silver](#silver)                                             |                                  |                               | :heavy_check_mark:            |
-| `m`  | [small motor](#small-motor)                                   |                                  |                               | :heavy_check_mark:            |
-| `#`  | [solar panel](#solar-panel)                                   | power                            |                               | :heavy_check_mark:            |
-| `8`  | [strange loop](#strange-loop)                                 | recursion                        |                               | :heavy_check_mark:            |
-| `~`  | [string](#string)                                             | format, concat, split, charcount |                               | :heavy_check_mark:            |
-| `%`  | [tank treads](#tank-treads)                                   | move, moveheavy, turn            |                               | :heavy_check_mark:            |
-| `%`  | [tape drive](#tape-drive)                                     | backup                           |                               | :heavy_check_mark:            |
-| `l`  | [tea leaves](#tea-leaves)                                     |                                  |                               | :heavy_check_mark:            |
-| `t`  | [tea plant](#tea-plant)                                       |                                  | Growable                      | :heavy_check_mark:            |
-| `/`  | [teeter-totter](#teeter-totter)                               |                                  |                               | :heavy_check_mark:            |
-| `Ѣ`  | [toolkit](#toolkit)                                           | salvage                          |                               | :heavy_check_mark:            |
-| `%`  | [treads](#treads)                                             | move, turn                       |                               | :heavy_check_mark:            |
-| `T`  | [tree](#tree)                                                 |                                  | Opaque, Growable, Combustible | :heavy_check_mark:            |
-| `V`  | [tweezers](#tweezers)                                         | debug                            |                               | :heavy_check_mark:            |
-| `Д`  | [typewriter](#typewriter)                                     |                                  |                               | :heavy_check_mark:            |
-| `┴`  | [up and horizontal wall](#up-and-horizontal-wall)             |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `┌`  | [upper left corner](#upper-left-corner)                       |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `┐`  | [upper right corner](#upper-right-corner)                     |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `│`  | [vertical wall](#vertical-wall)                               |                                  | Unwalkable, Known             | :negative_squared_cross_mark: |
-| `Q`  | [victrola](#victrola)                                         | record                           |                               | :heavy_check_mark:            |
-| ` `  | [water](#water)                                               |                                  | Infinite, Liquid              | :heavy_check_mark:            |
-| `~`  | [wavy water](#wavy-water)                                     |                                  | Infinite, Liquid              | :heavy_check_mark:            |
-| `v`  | [wedge](#wedge)                                               | split                            |                               | :heavy_check_mark:            |
-| `f`  | [welder](#welder)                                             | equip, unequip                   |                               | :heavy_check_mark:            |
-| `*`  | [wooden gear](#wooden-gear)                                   |                                  |                               | :heavy_check_mark:            |
-| `π`  | [workbench](#workbench)                                       | make                             |                               | :heavy_check_mark:            |
+| ?    | Name                                                          | Capabilities                           | Properties*                   | Pickable                      |
+|------|---------------------------------------------------------------|----------------------------------------|-------------------------------|-------------------------------|
+| `3`  | [3D printer](#3D-printer)                                     | build                                  |                               | :heavy_check_mark:            |
+| `±`  | [ADT calculator](#ADT-calculator)                             | neg, +, -, *, /, ^, sum, prod          |                               | :heavy_check_mark:            |
+| `g`  | [Elmer's glue](#Elmer's-glue)                                 | ++                                     |                               | :heavy_check_mark:            |
+| `G`  | [GPS receiver](#GPS-receiver)                                 | whereami                               |                               | :heavy_check_mark:            |
+| `Ю`  | [I/O cable](#I/O-cable)                                       |                                        |                               | :heavy_check_mark:            |
+| `$`  | [LaTeX](#LaTeX)                                               |                                        | Growable                      | :heavy_check_mark:            |
+| `L`  | [Linux](#Linux)                                               |                                        |                               | :heavy_check_mark:            |
+| `P`  | [PhD thesis](#PhD-thesis)                                     |                                        |                               | :heavy_check_mark:            |
+| `Y`  | [antenna](#antenna)                                           | meet, meetall                          |                               | :heavy_check_mark:            |
+| `#`  | [ash](#ash)                                                   |                                        |                               | :heavy_check_mark:            |
+| `a`  | [atlas](#atlas)                                               | waypoints                              |                               | :heavy_check_mark:            |
+| `A`  | [atomic vector plotter](#atomic-vector-plotter)               |                                        |                               | :heavy_check_mark:            |
+| `B`  | [beaglepuss](#beaglepuss)                                     | appear                                 |                               | :heavy_check_mark:            |
+| `#`  | [big furnace](#big-furnace)                                   |                                        |                               | :heavy_check_mark:            |
+| `M`  | [big motor](#big-motor)                                       |                                        |                               | :heavy_check_mark:            |
+| `B`  | [binoculars](#binoculars)                                     | scout                                  |                               | :heavy_check_mark:            |
+| `0`  | [bit (0)](#bit-(0))                                           |                                        | Growable                      | :heavy_check_mark:            |
+| `1`  | [bit (1)](#bit-(1))                                           |                                        | Growable                      | :heavy_check_mark:            |
+| `₿`  | [bitcoin](#bitcoin)                                           | random                                 |                               | :heavy_check_mark:            |
+| `B`  | [blueprint](#blueprint)                                       | structures, floorplan                  |                               | :heavy_check_mark:            |
+| `w`  | [board](#board)                                               |                                        | Combustible                   | :heavy_check_mark:            |
+| `B`  | [boat](#boat)                                                 | float                                  |                               | :heavy_check_mark:            |
+| `@`  | [boulder](#boulder)                                           |                                        | Unwalkable                    | :negative_squared_cross_mark: |
+| `□`  | [box](#box)                                                   |                                        |                               | :heavy_check_mark:            |
+| `y`  | [branch](#branch)                                             |                                        |                               | :heavy_check_mark:            |
+| `y`  | [branch predictor](#branch-predictor)                         | if, \|\|, &&                           |                               | :heavy_check_mark:            |
+| `+`  | [calculator](#calculator)                                     | neg, +, -, *, /, ^                     |                               | :heavy_check_mark:            |
+| `C`  | [caliper](#caliper)                                           | chars                                  |                               | :heavy_check_mark:            |
+| `@`  | [camera](#camera)                                             |                                        |                               | :heavy_check_mark:            |
+| `#`  | [circuit](#circuit)                                           |                                        |                               | :heavy_check_mark:            |
+| `0`  | [clock](#clock)                                               | wait, time                             |                               | :heavy_check_mark:            |
+| `>`  | [comparator](#comparator)                                     | ==, !=, <, >, <=, >=                   |                               | :heavy_check_mark:            |
+| `N`  | [compass](#compass)                                           | heading, orient                        |                               | :heavy_check_mark:            |
+| `Å`  | [copper mine](#copper-mine)                                   |                                        |                               | :negative_squared_cross_mark: |
+| `C`  | [copper ore](#copper-ore)                                     |                                        |                               | :heavy_check_mark:            |
+| `I`  | [copper pipe](#copper-pipe)                                   |                                        |                               | :heavy_check_mark:            |
+| `\|` | [copper wire](#copper-wire)                                   |                                        |                               | :heavy_check_mark:            |
+| `i`  | [cotton](#cotton)                                             |                                        | Growable, Combustible         | :heavy_check_mark:            |
+| `C`  | [counter](#counter)                                           | count                                  |                               | :heavy_check_mark:            |
+| `u`  | [cup of tea](#cup-of-tea)                                     |                                        |                               | :heavy_check_mark:            |
+| `C`  | [curry](#curry)                                               |                                        |                               | :heavy_check_mark:            |
+| `O`  | [decoder ring](#decoder-ring)                                 | charat, tochar                         |                               | :heavy_check_mark:            |
+| `Å`  | [deep mine](#deep-mine)                                       |                                        |                               | :negative_squared_cross_mark: |
+| `*`  | [detonator](#detonator)                                       | selfdestruct                           |                               | :heavy_check_mark:            |
+| `D`  | [dictionary](#dictionary)                                     | env                                    |                               | :heavy_check_mark:            |
+| `/`  | [dozer blade](#dozer-blade)                                   | push                                   |                               | :heavy_check_mark:            |
+| `!`  | [drill](#drill)                                               | drill                                  |                               | :heavy_check_mark:            |
+| `!`  | [drill bit](#drill-bit)                                       |                                        |                               | :heavy_check_mark:            |
+| `≪`  | [fast grabber](#fast-grabber)                                 | grab, place, give, swap, atomic        |                               | :heavy_check_mark:            |
+| `§`  | [flash memory](#flash-memory)                                 | reprogram                              |                               | :heavy_check_mark:            |
+| `f`  | [flour](#flour)                                               |                                        |                               | :heavy_check_mark:            |
+| `*`  | [flower](#flower)                                             |                                        | Growable                      | :heavy_check_mark:            |
+| `#`  | [furnace](#furnace)                                           |                                        |                               | :heavy_check_mark:            |
+| `□`  | [glass](#glass)                                               |                                        |                               | :heavy_check_mark:            |
+| `•`  | [gold](#gold)                                                 |                                        |                               | :heavy_check_mark:            |
+| `©`  | [gold coin](#gold-coin)                                       |                                        |                               | :heavy_check_mark:            |
+| `<`  | [grabber](#grabber)                                           | grab, place, give                      |                               | :heavy_check_mark:            |
+| `?`  | [halting oracle](#halting-oracle)                             | halt                                   |                               | :heavy_check_mark:            |
+| `h`  | [handle](#handle)                                             | setname                                |                               | :heavy_check_mark:            |
+| `≤`  | [harvester](#harvester)                                       | grab, harvest, place                   |                               | :heavy_check_mark:            |
+| `@`  | [hearing aid](#hearing-aid)                                   | listen                                 |                               | :heavy_check_mark:            |
+| `8`  | [hourglass](#hourglass)                                       | wait                                   |                               | :heavy_check_mark:            |
+| `∞`  | [hyperloop](#hyperloop)                                       | neg, +, -, *, /, ^, sum, prod, rectype |                               | :heavy_check_mark:            |
+| `I`  | [infinite improbability drive](#infinite-improbability-drive) | teleport                               |                               | :heavy_check_mark:            |
+| `*`  | [iron gear](#iron-gear)                                       |                                        |                               | :heavy_check_mark:            |
+| `Å`  | [iron mine](#iron-mine)                                       |                                        |                               | :negative_squared_cross_mark: |
+| `F`  | [iron ore](#iron-ore)                                         |                                        |                               | :heavy_check_mark:            |
+| `■`  | [iron plate](#iron-plate)                                     |                                        |                               | :heavy_check_mark:            |
+| `k`  | [key](#key)                                                   |                                        |                               | :heavy_check_mark:            |
+| `K`  | [keyboard](#keyboard)                                         | key, installkeyhandler                 |                               | :heavy_check_mark:            |
+| `λ`  | [lambda](#lambda)                                             | lambda                                 | Growable                      | :heavy_check_mark:            |
+| `O`  | [lens](#lens)                                                 |                                        |                               | :heavy_check_mark:            |
+| `Ж`  | [life support system](#life-support-system)                   |                                        |                               | :heavy_check_mark:            |
+| `t`  | [linotype](#linotype)                                         | format                                 |                               | :heavy_check_mark:            |
+| `o`  | [lodestone](#lodestone)                                       | not                                    |                               | :heavy_check_mark:            |
+| `l`  | [log](#log)                                                   |                                        | Combustible                   | :heavy_check_mark:            |
+| `l`  | [logger](#logger)                                             | log                                    |                               | :heavy_check_mark:            |
+| `!`  | [metal drill](#metal-drill)                                   | drill                                  |                               | :heavy_check_mark:            |
+| `m`  | [millstone](#millstone)                                       |                                        |                               | :heavy_check_mark:            |
+| `U`  | [mirror](#mirror)                                             | self, whoami                           |                               | :heavy_check_mark:            |
+| `M`  | [mithril](#mithril)                                           |                                        |                               | :heavy_check_mark:            |
+| `A`  | [mountain](#mountain)                                         |                                        | Unwalkable, Opaque            | :negative_squared_cross_mark: |
+| `Å`  | [mountain tunnel](#mountain-tunnel)                           |                                        |                               | :negative_squared_cross_mark: |
+| `#`  | [net](#net)                                                   | try                                    |                               | :heavy_check_mark:            |
+| `N`  | [olfactometer](#olfactometer)                                 | sniff                                  |                               | :heavy_check_mark:            |
+| `■`  | [paper](#paper)                                               |                                        | Combustible, Printable        | :heavy_check_mark:            |
+| `p`  | [parsley](#parsley)                                           | read                                   | Growable                      | :heavy_check_mark:            |
+| `.`  | [pixel (B)](#pixel-(B))                                       |                                        | Growable                      | :heavy_check_mark:            |
+| `.`  | [pixel (G)](#pixel-(G))                                       |                                        | Growable                      | :heavy_check_mark:            |
+| `.`  | [pixel (R)](#pixel-(R))                                       |                                        | Growable                      | :heavy_check_mark:            |
+| `.`  | [quantum dot](#quantum-dot)                                   |                                        |                               | :heavy_check_mark:            |
+| `Q`  | [quartz](#quartz)                                             |                                        |                               | :heavy_check_mark:            |
+| `Å`  | [quartz mine](#quartz-mine)                                   |                                        |                               | :negative_squared_cross_mark: |
+| `o`  | [rock](#rock)                                                 |                                        |                               | :heavy_check_mark:            |
+| `R`  | [rolex](#rolex)                                               | wait, time, watch                      |                               | :heavy_check_mark:            |
+| `%`  | [rubber](#rubber)                                             |                                        |                               | :heavy_check_mark:            |
+| `O`  | [rubber band](#rubber-band)                                   | atomic                                 |                               | :heavy_check_mark:            |
+| `█`  | [sand](#sand)                                                 |                                        |                               | :heavy_check_mark:            |
+| `$`  | [scanner](#scanner)                                           | blocked, scan, upload, ishere, isempty |                               | :heavy_check_mark:            |
+| `S`  | [silicon](#silicon)                                           |                                        |                               | :heavy_check_mark:            |
+| `•`  | [silver](#silver)                                             |                                        |                               | :heavy_check_mark:            |
+| `m`  | [small motor](#small-motor)                                   |                                        |                               | :heavy_check_mark:            |
+| `#`  | [solar panel](#solar-panel)                                   | power                                  |                               | :heavy_check_mark:            |
+| `8`  | [strange loop](#strange-loop)                                 | recursion                              |                               | :heavy_check_mark:            |
+| `~`  | [string](#string)                                             | format, ++, chars, split               |                               | :heavy_check_mark:            |
+| `%`  | [tank treads](#tank-treads)                                   | move, turn, move heavy robot           |                               | :heavy_check_mark:            |
+| `%`  | [tape drive](#tape-drive)                                     | backup                                 |                               | :heavy_check_mark:            |
+| `l`  | [tea leaves](#tea-leaves)                                     |                                        |                               | :heavy_check_mark:            |
+| `t`  | [tea plant](#tea-plant)                                       |                                        | Growable                      | :heavy_check_mark:            |
+| `/`  | [teeter-totter](#teeter-totter)                               |                                        |                               | :heavy_check_mark:            |
+| `Ѣ`  | [toolkit](#toolkit)                                           | salvage                                |                               | :heavy_check_mark:            |
+| `%`  | [treads](#treads)                                             | move, turn                             |                               | :heavy_check_mark:            |
+| `T`  | [tree](#tree)                                                 |                                        | Opaque, Growable, Combustible | :heavy_check_mark:            |
+| `V`  | [tweezers](#tweezers)                                         | debug                                  |                               | :heavy_check_mark:            |
+| `Д`  | [typewriter](#typewriter)                                     | print, erase                           |                               | :heavy_check_mark:            |
+| `Q`  | [victrola](#victrola)                                         | record                                 |                               | :heavy_check_mark:            |
+| `+`  | [wall](#wall)                                                 |                                        | Unwalkable, Boundary, Known   | :negative_squared_cross_mark: |
+| ` `  | [water](#water)                                               |                                        | Infinite, Liquid, Evanescent  | :heavy_check_mark:            |
+| `~`  | [wavy water](#wavy-water)                                     |                                        | Infinite, Liquid, Evanescent  | :heavy_check_mark:            |
+| `v`  | [wedge](#wedge)                                               | split                                  |                               | :heavy_check_mark:            |
+| `f`  | [welder](#welder)                                             | equip, unequip                         |                               | :heavy_check_mark:            |
+| `w`  | [wheat](#wheat)                                               |                                        | Growable                      | :heavy_check_mark:            |
+| `*`  | [wooden gear](#wooden-gear)                                   |                                        |                               | :heavy_check_mark:            |
+| `π`  | [workbench](#workbench)                                       | make                                   |                               | :heavy_check_mark:            |
 
 
 ## 3D printer
@@ -167,21 +163,21 @@ builds a robot and then views it.
 
  - Char: `±`
  - Properties: Pickable
- - Capabilities: arith, sum, prod
+ - Capabilities: neg, +, -, *, /, ^, sum, prod
 
 
 A calculator with Advanced Display Technology (an attached typewriter that can print out the results).  For some reason, in addition to the usual arithmetic on numbers, an ADT calculator can also do arithmetic on types!  After all, the helpful typewritten manual explains, a type is just a collection of values, and a finite collection of values is just a fancy number.  For example, the type `Bool` is just a fancy version of the number 2, where the two things happen to be labelled `false` and `true`.  There are also types `Unit` and `Void` that correspond to 1 and 0, respectively.
 
-The product of two types is a type of pairs, since, for example, if `t` is a type with three elements, then there are 2 * 3 = 6 different pairs containing a `Bool` and a `t`, that is, 6 elements of type `Bool * t`.  For working with products of types, the ADT calculator enables pair syntax `(1, "Hi!")` as well as the projection functions `fst : ∀ a b. (a * b) -> a` and `snd : ∀ a b. (a * b) -> b`.
+The product of two types is a type of pairs, since, for example, if `t` is a type with three elements, then there are 2 * 3 = 6 different pairs containing a `Bool` and a `t`, that is, 6 elements of type `Bool * t`.  For working with products of types, the ADT calculator enables pair syntax `(1, "Hi!")` as well as the pair elimination function `match : (a * b) -> (a -> b -> c) -> c`.
 
-The sum of two types is a type with two options; for example, a value of type `Bool + t` is either a `Bool` value or a `t` value, and there are `2 + 3 == 5` such values.  For working with sums of types, the ADT calculator provides the injection functions `inl : ∀ a b. a -> (a + b)` and `inr : ∀ a b. b -> (a + b)`, as well as the case analysis function `case : ∀ a b c. (a + b) -> (a -> c) -> (b -> c) -> c`.  For example, `case (inl 3) (\x. 2 * x) (\y. 3 * y) == 6`, and `case (inr 3) (\x. 2 * x) (\y. 3 * y) == 9`.
+The sum of two types is a type with two options; for example, a value of type `Bool + t` is either a `Bool` value or a `t` value, and there are `2 + 3 == 5` such values.  For working with sums of types, the ADT calculator provides the injection functions `inl : a -> (a + b)` and `inr : b -> (a + b)`, as well as the case analysis function `case : (a + b) -> (a -> c) -> (b -> c) -> c`.  For example, `case (inl 3) (\x. 2 * x) (\y. 3 * y) == 6`, and `case (inr 3) (\x. 2 * x) (\y. 3 * y) == 9`.
 
 
 ## Elmer's glue
 
  - Char: `g`
  - Properties: Pickable
- - Capabilities: concat
+ - Capabilities: ++
 
 
 Polyvinyl acetate. Popular adhesive for crafting. Of dubious nutritional value.
@@ -199,7 +195,7 @@ let numWidgets = 42 in "Number of widgets: " ++ format numWidgets
 
  - Char: `G`
  - Properties: Pickable
- - Capabilities: senseloc
+ - Capabilities: whereami
 
 
 A GPS receiver triangulates your current (x,y) coordinates from some convenient satellite signals, enabling the command `whereami : Cmd (Int * Int)`.
@@ -245,7 +241,7 @@ Perhaps writing one of these will help gain the trust and respect of the native 
 
  - Char: `Y`
  - Properties: Pickable
- - Capabilities: meet
+ - Capabilities: meet, meetall
 
 
 A device for transforming electric current into radio waves, and vice versa.  Antennas can be used to increase the viable range over which you can communicate with your robots.
@@ -264,6 +260,16 @@ Antennas can also be used to locate nearby actors, by bouncing radio waves off t
 
 
 Burned-out remnants of combustion.
+
+
+## atlas
+
+ - Char: `a`
+ - Properties: Pickable
+ - Capabilities: waypoints
+
+
+An atlas enables the `waypoints` command: `waypoints : Text -> (rec l. Unit + ((Int * Int) * l))`. This gets the x, y coordinates of the every waypoint with a given name.
 
 
 ## atomic vector plotter
@@ -309,7 +315,7 @@ This one is huge and could be used to construct powerful machinery.
 
  - Char: `B`
  - Properties: Pickable
- - Capabilities: recondir
+ - Capabilities: scout
 
 
 Allows one to `scout` for other robots
@@ -349,14 +355,14 @@ Just like the bit it has two sides and when you flip it, it lands perfectly rand
 
  - Char: `B`
  - Properties: Pickable
- - Capabilities: structure
+ - Capabilities: structures, floorplan
 
 
-This enables the `structure` and `floorplan` commands to locate and analyze structures placed in the world.
+This enables the `structures` and `floorplan` commands to locate and analyze structures placed in the world.
 
-`structure : Text -> Int -> Cmd (Unit + (Int * (Int * Int)))`
+`structures : Text -> Cmd (rec l. Unit + ((Int * Int) * l))`
 
-Gets the x, y coordinates of the southwest corner of a constructed structure, by name and index.
+Gets the x, y coordinates of the southwest corner of every constructed structure with a given name.
 
 `floorplan : Text -> Cmd (Int * Int)`
 
@@ -415,7 +421,7 @@ A branch cut from a tree.  It's as if the tree had to make a decision and was ex
 
  - Char: `y`
  - Properties: Pickable
- - Capabilities: cond
+ - Capabilities: if, ||, &&
 
 
 A branch predictor is a device which allows a robot to interpret conditional expressions.  The syntax for a conditional expression is `if` followed by three arguments: a boolean test and then two delayed expressions (i.e. expressions in curly braces) of the same type.
@@ -431,7 +437,7 @@ let x = 2 in if (x > 3) {move} {turn right; move}
 
  - Char: `+`
  - Properties: Pickable
- - Capabilities: arith
+ - Capabilities: neg, +, -, *, /, ^
 
 
 A calculator allows a robot to do basic arithmetic calculations: addition, subtraction, multiplication, division, and exponentiation.
@@ -441,7 +447,7 @@ A calculator allows a robot to do basic arithmetic calculations: addition, subtr
 
  - Char: `C`
  - Properties: Pickable
- - Capabilities: charcount
+ - Capabilities: chars
 
 
 Simple, yet accurate measuring device. Can determine the length of a text value.
@@ -475,7 +481,7 @@ A circuit is needed for constructing various "smart" devices.
 
  - Char: `0`
  - Properties: Pickable
- - Capabilities: timeabs, timerel
+ - Capabilities: wait, time
 
 
 A clock is a device for keeping track of time.  It enables the `wait` and `time` commands.
@@ -489,7 +495,7 @@ A clock is a device for keeping track of time.  It enables the `wait` and `time`
 
  - Char: `>`
  - Properties: Pickable
- - Capabilities: compare
+ - Capabilities: ==, !=, <, >, <=, >=
 
 
 A comparator allows comparing two values to see whether the first is less, equal, or greater than the second.
@@ -501,7 +507,7 @@ Valid comparison operators are <, <=, >, >=, ==, and !=.
 
  - Char: `N`
  - Properties: Pickable
- - Capabilities: orient
+ - Capabilities: heading, orient
 
 
 A compass gives a robot the ability to orient using the cardinal directions north, south, west, and east. For example:
@@ -596,7 +602,7 @@ Delicious curry cooked from wild lambdas.
 
  - Char: `O`
  - Properties: Pickable
- - Capabilities: code
+ - Capabilities: charat, tochar
 
 
 A handy lookup table for converting from characters to numeric codes and back, shaped for some reason into a ring.  When equipped, it enables two functions:
@@ -646,15 +652,6 @@ let x: Int = 3 in x ^ 2 + 2 * x + 1
 The type annotations in `def` are optional.
 
 
-## down and horizontal wall
-
- - Char: `┬`
- - Properties: Unwalkable, Known
-
-
-A down and horizontal wall.
-
-
 ## dozer blade
 
  - Char: `/`
@@ -690,7 +687,7 @@ A drill bit is the most important component of a drill, and must be made out of 
 
  - Char: `≪`
  - Properties: Pickable
- - Capabilities: grab, place, give, atomic, swap
+ - Capabilities: grab, place, give, swap, atomic
 
 
 A fast grabber is an improved version of the basic grabber - not only can it `grab`, `place`, and `give`, it can also `swap`.
@@ -714,6 +711,15 @@ A compact, non-volatile memory device, capable of storing up to 8 pZ of data.
 Flash memory can be used as a component of other devices.  In addition, a flash memory device can be used to reprogram other robots using the `reprogram` command.
 
 The robot being reprogrammed must be idle, and must possess enough capabilities to run the new command; otherwise reprogramming will fail.
+
+
+## flour
+
+ - Char: `f`
+ - Properties: Pickable
+
+
+Edible, ground wheat
 
 
 ## flower
@@ -836,20 +842,11 @@ log $ "I have waited for someone to say " ++ l
 ```
 
 
-## horizontal wall
-
- - Char: `─`
- - Properties: Unwalkable, Known
-
-
-A horizontal wall.
-
-
 ## hourglass
 
  - Char: `8`
  - Properties: Pickable
- - Capabilities: timerel
+ - Capabilities: wait
 
 
 An hourglass can measure the relative passage of time.  It enables the `wait` command.
@@ -861,7 +858,7 @@ An hourglass can measure the relative passage of time.  It enables the `wait` co
 
  - Char: `∞`
  - Properties: Pickable
- - Capabilities: arith, sum, prod, rectype
+ - Capabilities: neg, +, -, *, /, ^, sum, prod, rectype
 
 
 Is it a calculator with a strange antenna?  A strange loop with a built-in calculator?  Who can say?  A `hyperloop` gives you the ability to create recursive types: the type `rec t. T(t)` (where `T(t)` is some type containing `t`) is the type `t` such that `t = T(t)`. For exmple, `rec l. Unit + Int * l` is the type of lists of integers.
@@ -929,7 +926,7 @@ A versatile item, with uses such as opening locked doors, entering input, and re
 
  - Char: `K`
  - Properties: Pickable
- - Capabilities: handleinput
+ - Capabilities: key, installkeyhandler
 
 
 A small device with multiple keys, adapted for your unique anatomy.
@@ -955,15 +952,6 @@ def thrice: Cmd Unit -> Cmd Unit = \c. c; c; c end
 ```
 
 defines the function `thrice` which repeats a command three times.
-
-
-## left and vertical wall
-
- - Char: `┤`
- - Properties: Unwalkable, Known
-
-
-A left and vertical wall.
 
 
 ## lens
@@ -996,7 +984,7 @@ Employs hot lead typesetting to arrange glyphs into a mold for printing.
 An equipped `linotype` device enables the `format` command:
 
 ```
-format : ∀ a. a -> Text
+format : a -> Text
 ```
 
 which can turn any value into a suitable text representation.
@@ -1006,7 +994,7 @@ which can turn any value into a suitable text representation.
 
  - Char: `o`
  - Properties: Pickable
- - Capabilities: negation
+ - Capabilities: not
 
 
 A medium-sized rock... that looks a little different. It seems to react to iron and surprisingly also to naturally growing bits.
@@ -1031,24 +1019,6 @@ A wooden log, obtained by harvesting a tree and cutting off its branches.
 Allows a robot to generate and store messages for later viewing, using the `log` command, which takes a string.  Log messages are also automatically generated by uncaught exceptions.
 
 
-## lower left corner
-
- - Char: `└`
- - Properties: Unwalkable, Known
-
-
-A lower left corner wall.
-
-
-## lower right corner
-
- - Char: `┘`
- - Properties: Unwalkable, Known
-
-
-A lower right corner wall.
-
-
 ## metal drill
 
  - Char: `!`
@@ -1061,11 +1031,20 @@ A metal drill allows robots to drill through rocks and mountains, and extract re
 A metal drill is also able to drill deeper than a regular drill.  Thus, some resources are only reachable using a metal drill.
 
 
+## millstone
+
+ - Char: `m`
+ - Properties: Pickable
+
+
+Grinds grain
+
+
 ## mirror
 
  - Char: `U`
  - Properties: Pickable
- - Capabilities: whoami
+ - Capabilities: self, whoami
 
 
 With a mirror, robots can reflect on themselves and see their own name.
@@ -1121,7 +1100,7 @@ will attempt to move, but if that fails, turn left instead.
 
  - Char: `N`
  - Properties: Pickable
- - Capabilities: detectdistance
+ - Capabilities: sniff
 
 
 An electronic "nose" that can tell how far away something is.
@@ -1132,10 +1111,30 @@ An electronic "nose" that can tell how far away something is.
 ## paper
 
  - Char: `■`
- - Properties: Pickable, Combustible
+ - Properties: Pickable, Combustible, Printable
 
 
 A flat material made of pressed and dried wood fibers, used as a surface on which to inscribe symbols.
+
+
+## parsley
+
+ - Char: `p`
+ - Properties: Pickable, Growable
+ - Capabilities: read
+
+
+A fast-growing plant with a pungent aroma, often found growing near rocks.
+
+When equipped as a device, parsley enables the `read` command, which can be used to turn text into values:
+
+```
+read : Type -> Text -> a
+```
+
+If the given `Text` represents a value of the given `Type` (written using `@` syntax), the value will be returned; otherwise, an exception is thrown.  For example, `(read @Int "3") == 3`, but `read @Int "hello"` crashes.
+
+Note that `read`, unlike `format`, is unable to deal with function, delay, or command types.
 
 
 ## pixel (B)
@@ -1193,15 +1192,6 @@ It can only be mined by drilling in the mountains.
 A quartz vein that can be actively mined to produce quartz.
 
 
-## right and vertical wall
-
- - Char: `├`
- - Properties: Unwalkable, Known
-
-
-A right and vertical wall.
-
-
 ## rock
 
  - Char: `o`
@@ -1215,7 +1205,7 @@ A medium-sized rock, picked up from the ground or created by drilling. Can be gr
 
  - Char: `R`
  - Properties: Pickable
- - Capabilities: wakeself, timerel
+ - Capabilities: wait, time, watch
 
 
 Enables robots to use the `watch` and `wait` commands.
@@ -1243,7 +1233,7 @@ A rubber band can tie multiple commands together so that other robots can't exec
 
 ```
 b <- ishere "rock";
-if b {grab; return ()} {}
+if b {grab; pure ()} {}
 ```
 
 This seems like a safe way to execute `grab` only when there is a rock to grab.  However, it is actually possible for the `grab` to fail, if some other robot B snatches the rock right after robot A sensed it and before robot A got around to grabbing it on the next game tick.
@@ -1253,7 +1243,7 @@ This will make robot A very sad and it will crash.
 To prevent this situation, robot A can wrap the commands in `atomic`, like so:
 
 ```
-atomic (b <- ishere "rock"; if b {grab; return ()} {})
+atomic (b <- ishere "rock"; if b {grab; pure ()} {})
 ```
 
 
@@ -1270,14 +1260,14 @@ A substance composed mostly of tiny rocks and mineral particles that can be used
 
  - Char: `$`
  - Properties: Pickable
- - Capabilities: sensefront, sensehere, scan
+ - Capabilities: blocked, scan, upload, ishere, isempty
 
 
-With a scanner device, robots can use the `scan` command to learn about their surroundings.  Simply give `scan` a direction in which to scan, and information about the scanned item (if any) will be added to the robot's inventory.
+With a scanner device, robots can use the `scan` command to learn about their surroundings. Simply give `scan` a direction in which to scan, and information about the scanned item (if any) will be added to the robot's inventory.
 
-A scanner also enables `blocked : Cmd Bool`, which returns a boolean value indicating whether the robot's path is blocked (i.e. whether executing a `move` command would fail); `ishere : Text -> Cmd Bool` for checking whether the current cell contains a particular entity; and `isempty : Cmd Bool` for checking whether the current cell is empty of entities. Note that `ishere` and `isempty` do not detect robots, only entities.
+A scanner also enables `blocked : Cmd Bool`, which returns a boolean value indicating whether the robot's path is blocked (i.e. whether executing a `move` command would fail); `ishere : Text -> Cmd Bool` for checking whether the current cell contains a particular entity; and `isempty : Cmd Bool` for checking whether the current cell is empty of entities. Note that `ishere` and `isempty` do not detect robots, only entities."
 
-Finally, robots can use the `upload` command to copy their accumulated knowledge to another nearby robot; for example, `upload base`.
+Finally, robots can use the `upload` command to copy their accumulated knowledge to another nearby robot; for example, `upload base`."
 
 
 ## silicon
@@ -1333,14 +1323,14 @@ Two copper wires twisted together in a strange shape that loops back on itself. 
 
  - Char: `~`
  - Properties: Pickable
- - Capabilities: format, concat, split, charcount
+ - Capabilities: format, ++, chars, split
 
 
 A long, flexible device for transferring either force or information, made of twisted cotton fibers.  Multiple strings can also be woven into larger configurations such as cloth or nets.
 
 An equipped `string` device enables several commands for working with `Text` values:
 
-`format : ∀ a. a -> Text` can turn any value into a suitable text representation.
+`format : a -> Text` can turn any value into a suitable text representation.
 
 The infix operator `++ : Text -> Text -> Text` can be used to concatenate two text values.  For example,
 
@@ -1357,7 +1347,7 @@ let numWidgets = 42 in "Number of widgets: " ++ format numWidgets
 
  - Char: `%`
  - Properties: Pickable
- - Capabilities: move, moveheavy, turn
+ - Capabilities: move, turn, move heavy robot
 
 
 Tank treads work like treads, but are large enough to move even heavy robots around.
@@ -1461,45 +1451,10 @@ Sometimes small, self-reproducing creatures get stuck inside a robot's relays, p
 
  - Char: `Д`
  - Properties: Pickable
+ - Capabilities: print, erase
 
 
-A typewriter is used to inscribe symbols on paper, thus reifying pure, platonic information into a physical form.
-
-
-## up and horizontal wall
-
- - Char: `┴`
- - Properties: Unwalkable, Known
-
-
-A up and horizontal wall.
-
-
-## upper left corner
-
- - Char: `┌`
- - Properties: Unwalkable, Known
-
-
-Upper left corner.
-
-
-## upper right corner
-
- - Char: `┐`
- - Properties: Unwalkable, Known
-
-
-An upper right corner wall.
-
-
-## vertical wall
-
- - Char: `│`
- - Properties: Unwalkable, Known
-
-
-A vertical wall.
+A typewriter is used to inscribe symbols on `paper`, thus reifying pure, platonic information into a physical form.
 
 
 ## victrola
@@ -1514,10 +1469,19 @@ A device for reading and writing data on circular platters made of a soft plasti
 Also allows manipulating composite values consisting of a collection of named fields.  For example, `[x = 2, y = "hi"]` is a value of type `[x : Int, y : Text]`.  Individual fields can be projected using dot notation.  For example, `let r = [x = 2, y = "hi"] in r.x` has the value `2`.  The order of the fields does not matter.
 
 
+## wall
+
+ - Char: `+`
+ - Properties: Unwalkable, Boundary, Known
+
+
+A wall
+
+
 ## water
 
  - Char: ` `
- - Properties: Pickable, Infinite, Liquid
+ - Properties: Pickable, Infinite, Liquid, Evanescent
 
 
 Liquid dihydrogen monoxide, which seems to be plentiful on this planet.
@@ -1526,7 +1490,7 @@ Liquid dihydrogen monoxide, which seems to be plentiful on this planet.
 ## wavy water
 
  - Char: `~`
- - Properties: Pickable, Infinite, Liquid
+ - Properties: Pickable, Infinite, Liquid, Evanescent
 
 
 A wavy section of water.  The same as normal water, but with more waves.
@@ -1564,6 +1528,15 @@ The `equip` command takes one argument: the name of the device to equip. Raises 
 The `unequip` command takes one argument: the name of the device to unequip. Raises an exception if the device is not equipped.
 
 
+## wheat
+
+ - Char: `w`
+ - Properties: Pickable, Growable
+
+
+Edible grain
+
+
 ## wooden gear
 
  - Char: `*`
@@ -1587,4 +1560,3 @@ Example:
 ```
 make "log"
 ```
-
