@@ -16,7 +16,8 @@ To be notified of edits to the wiki, you can subscribe to https://github.com/swa
 ** [[Screencasts]]
 ** [[Speedrunning]]
 ** [[Code golf]]
-* The third [[Swarm swarm]] (collaborative, virtual Swarm hackathon) will be Saturday, June 15, 2024.
+* The fourth [[Swarm swarm]] will be in-person at Zurihac on Saturday, June 7 through Monday, June 9, 2025.
+** You can also participate from wherever you are by working on anything Swarm-related.
 * Info for developers
 ** [[Module guide]]
 ** [[Gameplay and design philosophy]]
