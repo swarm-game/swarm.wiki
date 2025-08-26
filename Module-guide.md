@@ -64,7 +64,7 @@ The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/
 
 ## `swarm-topography`
 
-- `Location`
+- [`Location`](https://github.com/swarm-game/swarm/blob/main/src/swarm-topography/Swarm/Game/Location.hs): Types and utilities for representing user-facing (x,y) locations and headings.
 - `Universe`
 - `World.Coords`
 - `Scenario.Topography.*`
