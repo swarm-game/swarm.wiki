@@ -66,8 +66,8 @@ The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/
 
 - [`Location`](https://github.com/swarm-game/swarm/blob/main/src/swarm-topography/Swarm/Game/Location.hs): Types and utilities for representing user-facing (x,y) locations and headings.
 - [`Universe`](https://github.com/swarm-game/swarm/blob/main/src/swarm-topography/Swarm/Game/Universe.hs): Types and utilities for working with "universal locations", i.e. locations together with a particular "subworld".  Scenarios can have multiple "subworlds", each with its own independent 2D coordinate system.
-- `World.Coords`
-- `Scenario.Topography.*`
+- [`World.Coords`](https://github.com/swarm-game/swarm/blob/main/src/swarm-topography/Swarm/Game/World/Coords.hs): Types and utilities for working with internal *world coordinates*, which are stored in (row, column) order and used to internally address things like load tiles and view chunks.
+- `Scenario.Topography.*`: code for defining and working with scenario topography, including structures and waypoints. 
 
 ## `swarm-scenario`
 
