@@ -82,7 +82,7 @@ All the rest of the modules live under the `Swarm.Game` namespace.
 
 - Entities + terrain:
   - [`Display`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Display.hs): A `Display` tracks information needed to render terrain and entities in a single cell.
-  - `Terrain`
+  - [`Terrain`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Terrain.hs): Each cell in the world has an inherent terrain type (rock, ice, grass, etc.).  This module has code for dealing with terrain: terrain types, terrain maps, and parsing + loading terrain data.
   - `Entity`
   - `Entity.Cosmetic`
   - `Entity.Cosmetic.Assignment`
