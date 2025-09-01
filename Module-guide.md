@@ -84,10 +84,9 @@ All the rest of the modules live under the `Swarm.Game` namespace.
   - [`Display`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Display.hs): A `Display` tracks information needed to render terrain and entities in a single cell.
   - [`Terrain`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Terrain.hs): Each cell in the world has an inherent terrain type (rock, ice, grass, etc.).  This module has code for dealing with terrain: terrain types, terrain maps, and parsing + loading terrain data.
   - [`Entity`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Entity.hs): An `Entity` represents an object that exists in the world.  Each entity has a way to be displayed, some metadata such as a name and description, some properties, and possibly an inventory of other entities.  This module also defines the `Inventory` type, since the two types are mutually recursive (an inventory contains entities, which can have inventories).
-  - `Device`
-  - `Ingredients`
-  - `Recipe`
-  - `Land`
+  - [`Device`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Device.hs): A "device" is an entity that provides one or more capabilities.  This module defines types and utilities for keeping track of which entities provide which capability and vice versa.
+  - [`Ingredients`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Ingredients.hs), [`Recipe`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Recipe.hs):  A recipe represents some kind of process for transforming some input entities into some output entities.
+  - [`Land`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Land.hs): Puts together terrain + entities.
 - `Cosmetic.*`
 - `State.Config`
 - `State.Landscape`
