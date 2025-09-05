@@ -87,9 +87,9 @@ All the rest of the modules live under the `Swarm.Game` namespace.
   - [`Device`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Device.hs): A "device" is an entity that provides one or more capabilities.  This module defines types and utilities for keeping track of which entities provide which capability and vice versa.
   - [`Ingredients`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Ingredients.hs), [`Recipe`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Recipe.hs):  A recipe represents some kind of process for transforming some input entities into some output entities.
   - [`Land`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Land.hs): Puts together terrain + entities.
-- `Cosmetic.*`
-- `State.Config`
-- `State.Landscape`
+- [`Cosmetic.*`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Cosmetic.hs): describing the appearance of things: colors, attributes, `Display` records, and texels.
+- [`State.Config`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/State/Config.hs): a record containing information needed when creating a new `GameState` at the start of a scenario.
+- [`State.Landscape`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/State/Landscape.hs): all information about the world tracked during play: multiple parallel worlds, terrain, entities, structure recognizer automata, etc.
 - Robots
   - `Robot`
   - `Robot.Walk`
