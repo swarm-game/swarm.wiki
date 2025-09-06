@@ -73,6 +73,8 @@ The [`swarm-lang`](https://github.com/swarm-game/swarm/tree/main/src/swarm-lang/
 
 ![graph](https://github.com/swarm-game/swarm/assets/533859/343ff007-4a5a-4faf-a31d-708aca9588a6)
 
+This package has a lot of code for describing *scenarios*, including maps, entities, terrain, and robots.  Scenarios have lots of optional features, so there is a lot of stuff here.
+
 First, some miscellaneous modules.
 
 - [`Swarm.Constant`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Constant.hs): miscellaneous constants, *e.g.* URLs
@@ -91,8 +93,8 @@ All the rest of the modules live under the `Swarm.Game` namespace.
 - [`State.Config`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/State/Config.hs): a record containing information needed when creating a new `GameState` at the start of a scenario.
 - [`State.Landscape`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/State/Landscape.hs): all information about the world tracked during play: multiple parallel worlds, terrain, entities, structure recognizer automata, etc.
 - Robots
-  - `Robot`
-  - `Robot.Walk`
+  - [`Robot`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Robot.hs): the main data type to represent robots.
+  - [`Robot.Walk`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Robot/Walk.hs): robot-specific exceptions to what can and cannot be walked on.
 - World DSL
   - `World.*`
 - `Achievement.Definitions`
