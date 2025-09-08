@@ -95,7 +95,8 @@ All the rest of the modules live under the `Swarm.Game` namespace.
 - Robots
   - [`Robot`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Robot.hs): the main data type to represent robots.
   - [`Robot.Walk`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Robot/Walk.hs): robot-specific exceptions to what can and cannot be walked on.
-- World DSL
+- World
+  - `World.DSL.*`: Code to parse, typecheck, and interpret the world map description DSL.
   - `World.*`
 - `Achievement.Definitions`
 - Scenarios
