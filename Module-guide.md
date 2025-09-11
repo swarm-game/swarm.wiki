@@ -96,11 +96,11 @@ All the rest of the modules live under the `Swarm.Game` namespace.
   - [`Robot`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Robot.hs): the main data type to represent robots.
   - [`Robot.Walk`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Robot/Walk.hs): robot-specific exceptions to what can and cannot be walked on.
 - World
-  - `World.DSL.*`: Code to parse, typecheck, and interpret the world map description DSL.
-  - `World.*`
-- `Achievement.Definitions`
+  - [`World.DSL.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-scenario/Swarm/Game/World/DSL): Code to parse, typecheck, and interpret the world map description DSL.
+  - [`World.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-scenario/Swarm/Game/World): Code to represent worlds as functions from coordinates to terrain + entities, to lookup and update information in worlds, and for loading + storing worlds by tiles.
+- [`Achievement.Definitions`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Achievement/Definitions.hs): types to represent achievements.
 - Scenarios
-  - `Scenario`
+  - [`Scenario`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Scenario.hs): definition of `Scenario` record type + related types, and code for parsing + loading scenarios from disk.
   - `Scenario.*`
 
 ## `swarm-engine`
