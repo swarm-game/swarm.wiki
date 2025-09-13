@@ -107,9 +107,9 @@ All the rest of the modules live under the `Swarm.Game` namespace.
 
 This package defines the runtime game simulation code.
 
-- `Swarm.Log`
+- [`Swarm.Log`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Log.hs): log messages, for both robot logs and the system log.
 
-All the rest of the modules live in the `Swarm.Game.*` namespace.
+All the rest of the modules live in the `Swarm.Game.*` namespace:
 
 - `Tick`
 - `Achievement.*`
