@@ -101,12 +101,36 @@ All the rest of the modules live under the `Swarm.Game` namespace.
 - [`Achievement.Definitions`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Achievement/Definitions.hs): types to represent achievements.
 - Scenarios
   - [`Scenario`](https://github.com/swarm-game/swarm/blob/main/src/swarm-scenario/Swarm/Game/Scenario.hs): definition of `Scenario` record type + related types, and code for parsing + loading scenarios from disk.
-  - `Scenario.*`
+  - [`Scenario.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-scenario/Swarm/Game/Scenario): various subrecords of the `Scenario` record type.
 
 ## `swarm-engine`
 
+This package defines the runtime game simulation code.
+
+- `Swarm.Log`
+
+All the rest of the modules live in the `Swarm.Game.*` namespace.
+
+- `Tick`
+- `Achievement.*`
+- `Popup`
+- `Value`
+- `Exception`
+- `CESK`
+- `Robot.*`
+- `ScenarioInfo`
+- `Scenario.*`
+- `State`
+- `Step`
+
 ## `swarm-doc`
+
+This package defines code for generating external documentation, such as wiki pages / cheat sheets and editor configuration.
 
 ## `swarm-tui`
 
+This package implements the textual user interface (TUI) for the game.
+
 ## `swarm-web`
+
+This package implements the Swarm web service, which can serve various static information about a running game.
