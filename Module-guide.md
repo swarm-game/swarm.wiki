@@ -111,8 +111,8 @@ This package defines the runtime game simulation code.
 
 All the rest of the modules live in the `Swarm.Game.*` namespace:
 
-- `Tick`
-- `Achievement.*`
+- [`Tick`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Tick.hs): type and utility functions for in-game tick counts
+- [`Achievement.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-engine/Swarm/Game/Achievement): in-game achievements: types, descriptions, and serializing to/from disk.
 - `Popup`
 - `Value`
 - `Exception`
