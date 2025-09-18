@@ -113,10 +113,10 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
 
 - [`Tick`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Tick.hs): type and utility functions for in-game tick counts
 - [`Achievement.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-engine/Swarm/Game/Achievement): in-game achievements: types, descriptions, and serializing to/from disk.
-- `Popup`
-- `Value`
-- `Exception`
-- `CESK`
+- [`Popup`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Popup.hs): Popup notifications (for things like achievements, unlocked recipes or commands, etc.).
+- [`Value`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Value.hs): Utilities for converting native Haskell values to corresponding `Swarm.Language.Value` values.
+- [`Exception`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Exception.hs): Runtime swarm-language exceptions.
+- [`CESK`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/CESK.hs): CESK machines which form the basis of the Swarm robot runtime system.
 - `Robot.*`
 - `ScenarioInfo`
 - `Scenario.*`
