@@ -117,8 +117,9 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
 - [`Value`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Value.hs): Utilities for converting native Haskell values to corresponding `Swarm.Language.Value` values.
 - [`Exception`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Exception.hs): Runtime swarm-language exceptions.
 - [`CESK`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/CESK.hs): CESK machines which form the basis of the Swarm robot runtime system.
-- `Robot.*`
-- `ScenarioInfo`
+- [`Robot.Activity`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Robot/Activity.hs): tracking monitoring statistics (tick budget, step count, command histogram, etc.) for running robots.
+- [`Robot.Concrete`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Robot/Concrete.hs): concrete, instantiated (as opposed to template) robots.
+- [`ScenarioInfo`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/ScenarioInfo.hs): saving and loading info about scenarios (status, path, etc.) as well as recursively loading scenario collections.
 - `Scenario.*`
 - `State`
 - `Step`
