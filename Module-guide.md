@@ -121,8 +121,27 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
 - [`Robot.Concrete`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Robot/Concrete.hs): concrete, instantiated (as opposed to template) robots.
 - [`ScenarioInfo`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/ScenarioInfo.hs): saving and loading info about scenarios (status, path, etc.) as well as recursively loading scenario collections.
 - [`Scenario.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-engine/Swarm/Game/Scenario): various runtime scenario processing code: checking win conditions, scoring, tracking play status.
-- `State`
-- `Step`
+- `State`:
+  - `State.GameMetrics`
+  - `State.Initialize`
+  - `State.Range`
+  - `State.Redraw`
+  - `State.Robot`
+  - `State.Robots.Internal`
+  - `State.RobotNaming`
+  - `State.Runtime`
+  - `State.Substate`
+  - `State.ViewCenter.Internal`
+- `Step`:
+  - `Step.Arithmetic`
+  - `Step.Combuestion`
+  - `Step.Const`
+  - `Step.Flood`
+  - `Step.Path.*`
+  - `Step.RobotStepState`
+  - `Step.Util.*`
+  - `Step.Validate`
+  - `Step.Arithmetic`
 
 ## `swarm-doc`
 
