@@ -121,7 +121,7 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
 - [`Robot.Concrete`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Robot/Concrete.hs): concrete, instantiated (as opposed to template) robots.
 - [`ScenarioInfo`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/ScenarioInfo.hs): saving and loading info about scenarios (status, path, etc.) as well as recursively loading scenario collections.
 - [`Scenario.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-engine/Swarm/Game/Scenario): various runtime scenario processing code: checking win conditions, scoring, tracking play status.
-- `State`:
+- [`State`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State.hs): the `GameState` record which tracks all runtime game state.  A new `GameState` is created every time the player starts a new scenario.  There are also a number of submodules which define various subparts of the `GameState`:
   - `State.GameMetrics`
   - `State.Initialize`
   - `State.Range`
@@ -129,9 +129,9 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
   - `State.Robot`
   - `State.Robots.Internal`
   - `State.RobotNaming`
-  - `State.Runtime`
   - `State.Substate`
   - `State.ViewCenter.Internal`
+  - [`State.Runtime`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Runtime.hs): The `RuntimeState` record is not part of the `GameState`, but stores non-UI-specific, persistent state (i.e. state that persists across multiple scenarios).
 - `Step`:
   - `Step.Arithmetic`
   - `Step.Combuestion`
