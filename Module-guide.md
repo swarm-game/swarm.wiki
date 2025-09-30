@@ -121,12 +121,10 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
 - [`Robot.Concrete`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Robot/Concrete.hs): concrete, instantiated (as opposed to template) robots.
 - [`ScenarioInfo`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/ScenarioInfo.hs): saving and loading info about scenarios (status, path, etc.) as well as recursively loading scenario collections.
 - [`Scenario.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-engine/Swarm/Game/Scenario): various runtime scenario processing code: checking win conditions, scoring, tracking play status.
-- [`State`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State.hs): the `GameState` record which tracks all runtime game state.  A new `GameState` is created every time the player starts a new scenario.  There are also a number of submodules which define various subparts of the `GameState`:
-  - `State.GameMetrics`
-  - `State.Initialize`
-  - `State.Range`
-  - `State.Redraw`
-  - `State.Robot`
+- [`State`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State.hs): the `GameState` record which tracks all runtime game state.  A new `GameState` is created every time the player starts a new scenario.
+  - [`State.Initialize`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Initialize.hs): creating an initial `GameState` record when starting a scenario.
+  - [`State.Redraw`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Redraw.hs): Keeping track of which parts of the world view need to be redrawn.
+  - [`State.Robot`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Robot.hs): dealing with runtime sets of robots (active, inactive, waiting, etc.) + other related things.
   - `State.Robots.Internal`
   - `State.RobotNaming`
   - `State.Substate`
