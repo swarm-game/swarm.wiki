@@ -125,7 +125,7 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
   - [`State.Initialize`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Initialize.hs): creating an initial `GameState` record when starting a scenario.
   - [`State.Redraw`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Redraw.hs): Keeping track of which parts of the world view need to be redrawn.
   - [`State.Robot`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Robot.hs): dealing with runtime sets of robots (active, inactive, waiting, etc.) + other related things.
-  - `State.Robots.Internal`
+  - [`State.Robots.Internal`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Robots/Internal.hs): `GameState` subrecord storing all the robots, along with some lenses that break internal invariants.
   - `State.RobotNaming`
   - `State.Substate`
   - `State.ViewCenter.Internal`
