@@ -126,9 +126,8 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
   - [`State.Redraw`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Redraw.hs): Keeping track of which parts of the world view need to be redrawn.
   - [`State.Robot`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Robot.hs): dealing with runtime sets of robots (active, inactive, waiting, etc.) + other related things.
   - [`State.Robots.Internal`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Robots/Internal.hs): `GameState` subrecord storing all the robots, along with some lenses that break internal invariants.
-  - `State.RobotNaming`
-  - `State.Substate`
-  - `State.ViewCenter.Internal`
+  - [`State.Substate`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Substate.hs): Various subrecords of `GameState`, split out into a separate module.
+  - [`State.ViewCenter.Internal`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/ViewCenter/Internal.hs): The "view center" keeps track of what the user is viewing, i.e. where we should center the world viewport.
   - [`State.Runtime`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Runtime.hs): The `RuntimeState` record is not part of the `GameState`, but stores non-UI-specific, persistent state (i.e. state that persists across multiple scenarios).
 - `Step`:
   - `Step.Arithmetic`
