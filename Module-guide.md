@@ -129,10 +129,10 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
   - [`State.Substate`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Substate.hs): Various subrecords of `GameState`, split out into a separate module.
   - [`State.ViewCenter.Internal`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/ViewCenter/Internal.hs): The "view center" keeps track of what the user is viewing, i.e. where we should center the world viewport.
   - [`State.Runtime`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Runtime.hs): The `RuntimeState` record is not part of the `GameState`, but stores non-UI-specific, persistent state (i.e. state that persists across multiple scenarios).
-- `Step`:
-  - `Step.Arithmetic`
-  - `Step.Combuestion`
-  - `Step.Const`
+- [`Step`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step.hs): this module is way too large, and contains code for stepping robot CESK machines along with a bunch of other related things.  Stepping the CESK machine is in turn broken down into a number of submodules:
+  - [`Step.Const`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Const.hs): the biggest submodule, which primarily contains a giant function (`execConst`) for interpreting all the built-in constants.
+  - [`Step.Arithmetic`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Arithmetic.hs): Interpreting comparison and arithmetic functions.
+  - `Step.Combustion`
   - `Step.Flood`
   - `Step.Path.*`
   - `Step.RobotStepState`
