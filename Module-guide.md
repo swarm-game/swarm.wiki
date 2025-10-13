@@ -132,8 +132,8 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
 - [`Step`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step.hs): this module is way too large, and contains code for stepping robot CESK machines along with a bunch of other related things.  Stepping the CESK machine is in turn broken down into a number of submodules:
   - [`Step.Const`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Const.hs): the biggest submodule, which primarily contains a giant function (`execConst`) for interpreting all the built-in constants.
   - [`Step.Arithmetic`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Arithmetic.hs): Interpreting comparison and arithmetic functions.
-  - `Step.Combustion`
-  - `Step.Flood`
+  - [`Step.Combustion`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Combustion.hs): Interpreting the `ignite` command + creating system robots to carry out + spread combustion. 
+  - [`Step.Flood`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Flood.hs): Implementation of the `volume` command via flood fill.
   - `Step.Path.*`
   - `Step.RobotStepState`
   - `Step.Util.*`
