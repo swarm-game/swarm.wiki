@@ -131,14 +131,13 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
   - [`State.Runtime`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/State/Runtime.hs): The `RuntimeState` record is not part of the `GameState`, but stores non-UI-specific, persistent state (i.e. state that persists across multiple scenarios).
 - [`Step`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step.hs): this module is way too large, and contains code for stepping robot CESK machines along with a bunch of other related things.  Stepping the CESK machine is in turn broken down into a number of submodules:
   - [`Step.Const`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Const.hs): the biggest submodule, which primarily contains a giant function (`execConst`) for interpreting all the built-in constants.
+  - [`Step.Util.Command`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Util/Command.hs): helper functions used in `Step.Const`. 
   - [`Step.Arithmetic`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Arithmetic.hs): Interpreting comparison and arithmetic functions.
   - [`Step.Combustion`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Combustion.hs): Interpreting the `ignite` command + creating system robots to carry out + spread combustion. 
   - [`Step.Flood`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Flood.hs): Implementation of the `volume` command via flood fill.
-  - `Step.Path.*`
-  - `Step.RobotStepState`
-  - `Step.Util.*`
-  - `Step.Validate`
-  - `Step.Arithmetic`
+  - [`Step.Path.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-engine/Swarm/Game/Step/Path): Implementation and utilities for the `path` command, which does pathfinding.
+  - [`Step.Util`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Util.hs): Other utilities.  Honestly not sure of the distinction between this module and `Step.Util.Command`.
+  - [`Step.Validate`](https://github.com/swarm-game/swarm/blob/main/src/swarm-engine/Swarm/Game/Step/Validate.hs): Running scenarios to completion and checking for win conditions + errors.
 
 ## `swarm-doc`
 
