@@ -141,7 +141,14 @@ All the rest of the modules live in the `Swarm.Game.*` namespace:
 
 ## `swarm-doc`
 
-This package defines code for generating external documentation, such as wiki pages / cheat sheets and editor configuration.
+This package defines code for generating external documentation, such as wiki pages / cheat sheets and editor configuration.  All modules live in the `Swarm.Doc.*` namespace.
+
+- [`Command`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Command.hs): Generate an abstract matrix of command attributes, for use in generating documentation.
+- [`Keyword`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Keyword.hs): Collect + generate information on keywords, to be used in generating documentation and testing.
+- `Gen`
+- [`Pedagogy`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Pedagogy.hs): Ensure the tutorials are pedagogically sound, in the sense of introducing commands before they are used.
+- `Schema`
+- `Wiki`
 
 ## `swarm-tui`
 
