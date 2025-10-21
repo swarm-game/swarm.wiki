@@ -145,10 +145,10 @@ This package defines code for generating external documentation, such as wiki pa
 
 - [`Command`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Command.hs): Generate an abstract matrix of command attributes, for use in generating documentation.
 - [`Keyword`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Keyword.hs): Collect + generate information on keywords, to be used in generating documentation and testing.
-- `Gen`
 - [`Pedagogy`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Pedagogy.hs): Ensure the tutorials are pedagogically sound, in the sense of introducing commands before they are used.
-- `Schema`
-- `Wiki`
+- [`Schema.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-doc/Swarm/Doc/Schema): Processing JSON schema files for scenario format.
+- [`Wiki`.*](https://github.com/swarm-game/swarm/tree/main/src/swarm-doc/Swarm/Doc/Wiki): Generating stuff for the Swarm wiki.
+- [`Gen`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Gen.hs): Main module for auto-generating various forms of documentation.
 
 ## `swarm-tui`
 
