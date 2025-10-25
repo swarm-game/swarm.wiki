@@ -147,12 +147,25 @@ This package defines code for generating external documentation, such as wiki pa
 - [`Keyword`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Keyword.hs): Collect + generate information on keywords, to be used in generating documentation and testing.
 - [`Pedagogy`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Pedagogy.hs): Ensure the tutorials are pedagogically sound, in the sense of introducing commands before they are used.
 - [`Schema.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-doc/Swarm/Doc/Schema): Processing JSON schema files for scenario format.
-- [`Wiki`.*](https://github.com/swarm-game/swarm/tree/main/src/swarm-doc/Swarm/Doc/Wiki): Generating stuff for the Swarm wiki.
+- [`Wiki.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-doc/Swarm/Doc/Wiki): Generating stuff for the Swarm wiki.
 - [`Gen`](https://github.com/swarm-game/swarm/blob/main/src/swarm-doc/Swarm/Doc/Gen.hs): Main module for auto-generating various forms of documentation.
 
 ## `swarm-tui`
 
-This package implements the textual user interface (TUI) for the game.
+This package implements the textual user interface (TUI) for the game.  All modules live in the `Swarm.TUI.*` namespace.
+
+- `Border`
+- `Panel`
+- `List`
+- `Controller`
+- `Controller.*`
+- `Editor.*`
+- `Inventory.*`
+- `Launch.*`
+- `Model`
+- `Model.*`
+- `View`
+- `View.*`
 
 ## `swarm-web`
 
