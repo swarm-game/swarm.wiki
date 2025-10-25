@@ -154,7 +154,7 @@ This package defines code for generating external documentation, such as wiki pa
 
 This package implements the textual user interface (TUI) for the game.  All modules live in the `Swarm.TUI.*` namespace.
 
-- `Border`
+- [`Border`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Border.hs): custom border drawing code that can place labels various places around the border.
 - `Panel`
 - `List`
 - `Controller`
