@@ -157,13 +157,27 @@ This package implements the textual user interface (TUI) for the game.  All modu
 - [`Border`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Border.hs): custom border drawing code that can place labels various places around the border.
 - [`Panel`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Panel.hs): custom panel widgets for the UI.
 - [`List`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/List.hs): custom list event handler that skips over separators.
+- [`Model`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model.hs): Application state for the `brick` UI.  Mostly data/record type definitions, with a few utility functions.
+- `Model.*
+    - `Dialog.*`
+    - `UI.*`
+    - `Achievements`
+    - `DebugOption`
+    - `Dia`
+    - `Dialog`
+    - `Event`
+    - `KeyBindings`
+    - `Menu`
+    - `Name`
+    - `Repl`
+    - `StateUpdate`
+    - `ViewChunk`
+    - `WebCommand`
 - `Controller`
 - `Controller.*`
 - `Editor.*`
 - `Inventory.*`
-- `Launch.*`
-- `Model`
-- `Model.*`
+- `Launch.*``
 - `View`
 - `View.*`
 
