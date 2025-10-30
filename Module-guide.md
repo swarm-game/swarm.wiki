@@ -1,5 +1,7 @@
 The Swarm codebase has gotten large enough to be quite intimidating at first glance (currently, as of May 2024, 28K SLOC across 224 modules).  This page contains a (work-in-progress) guide to help orient developers to the codebase.
 
+[This should probably be somehow incorporated into the code itself: this wiki page is likely to get quickly out of date.  For example, perhaps we could focus on making the built Haddock documentation into a useful way to navigate the codebase.]
+
 To help with organization and enforce modularity, the codebase is first broken into a number of sublibraries, listed below.  Click on a sublibrary to jump to the section outlining its contents.
 
 * [`swarm-util`](#swarm-util): miscellaneous utilities
@@ -157,9 +159,8 @@ This package implements the textual user interface (TUI) for the game.  All modu
 - [`Border`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Border.hs): custom border drawing code that can place labels various places around the border.
 - [`Panel`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Panel.hs): custom panel widgets for the UI.
 - [`List`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/List.hs): custom list event handler that skips over separators.
-- [`Model`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model.hs): Application state for the `brick` UI.  Mostly data/record type definitions, with a few utility functions.
-- `Model.*
-    - `Dialog.*`
+- [`Model`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model.hs): Application state for the `brick` UI.  Mostly data/record type definitions, with a few utility functions.  Also has a ton of submodules defining various pieces of the UI state.
+    - [`Dialog.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Model/Dialog): 
     - `UI.*`
     - `Achievements`
     - `DebugOption`
