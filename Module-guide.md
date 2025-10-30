@@ -160,9 +160,8 @@ This package implements the textual user interface (TUI) for the game.  All modu
 - [`Panel`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Panel.hs): custom panel widgets for the UI.
 - [`List`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/List.hs): custom list event handler that skips over separators.
 - [`Model`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model.hs): Application state for the `brick` UI.  Mostly data/record type definitions, with a few utility functions.  Also has a ton of submodules defining various pieces of the UI state.
-    - [`Dialog.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Model/Dialog): 
-    - `UI.*`
-    - `Achievements`
+    - [`Dialog.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Model/Dialog): maintaining the state of specialized dialog windows such as the goal/objective list and the structures dialog.
+    - [`Achievements`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/Achievements.hs): helper functions for granting and displaying achievements.
     - `DebugOption`
     - `Dia`
     - `Dialog`
@@ -174,6 +173,7 @@ This package implements the textual user interface (TUI) for the game.  All modu
     - `StateUpdate`
     - `ViewChunk`
     - `WebCommand`
+    - `UI.*`
 - `Controller`
 - `Controller.*`
 - `Editor.*`
