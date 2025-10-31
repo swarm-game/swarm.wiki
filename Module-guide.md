@@ -1,4 +1,4 @@
-The Swarm codebase has gotten large enough to be quite intimidating at first glance (currently, as of May 2024, 28K SLOC across 224 modules).  This page contains a (work-in-progress) guide to help orient developers to the codebase.
+The Swarm codebase has gotten large enough to be quite intimidating at first glance (currently, as of October 2025, 36K SLOC across 224 modules).  This page contains a (work-in-progress) guide to help orient developers to the codebase.
 
 [This should probably be somehow incorporated into the code itself: this wiki page is likely to get quickly out of date.  For example, perhaps we could focus on making the built Haddock documentation into a useful way to navigate the codebase.]
 
