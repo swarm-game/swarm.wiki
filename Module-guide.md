@@ -162,10 +162,8 @@ This package implements the textual user interface (TUI) for the game.  All modu
 - [`Model`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model.hs): Application state for the `brick` UI.  Mostly data/record type definitions, with a few utility functions.  Also has a ton of submodules defining various pieces of the UI state.
     - [`Dialog.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Model/Dialog): maintaining the state of specialized dialog windows such as the goal/objective list and the structures dialog.
     - [`Achievements`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/Achievements.hs): helper functions for granting and displaying achievements.
-    - `DebugOption`
-    - `Dia`
-    - `Dialog`
-    - `Event`
+    - [`DebugOption`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/DebugOption.hs): available debugging flags
+    - [`Event`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/Event.hs): abstract user-initiated events, i.e. actions that can be bound to keys.
     - `KeyBindings`
     - `Menu`
     - `Name`
