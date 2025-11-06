@@ -167,9 +167,9 @@ This package implements the textual user interface (TUI) for the game.  All modu
     - [`KeyBindings`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/KeyBindings.hs): code for loading + displaying custom keybindings.
     - [`Menu`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/Menu.hs): types for representing menus in the UI.
     - [`Name`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/Name.hs): types used for brick widget names.
-    - `Repl`
-    - `StateUpdate`
-    - `ViewChunk`
+    - [`Repl`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/Repl.hs): types and utility functions for REPL state + REPL history.
+    - [`StateUpdate`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/StateUpdate.hs): functions for creating + updating state records (e.g. initializing on new game, etc.)
+    - [`ViewChunk`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/ViewChunk.hs): "view chunks", i.e. 2^k x 2^k sections of the world which are individually cached for world drawing.
     - `WebCommand`
     - `UI.*`
 - `Controller`
