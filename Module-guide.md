@@ -170,8 +170,8 @@ This package implements the textual user interface (TUI) for the game.  All modu
     - [`Repl`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/Repl.hs): types and utility functions for REPL state + REPL history.
     - [`StateUpdate`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/StateUpdate.hs): functions for creating + updating state records (e.g. initializing on new game, etc.)
     - [`ViewChunk`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/ViewChunk.hs): "view chunks", i.e. 2^k x 2^k sections of the world which are individually cached for world drawing.
-    - `WebCommand`
-    - `UI.*`
+    - [`WebCommand`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/WebCommand.hs): types to represent commands sent from web API handlers to the Controller, and responses.
+    - [`UI.*`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/UI.hs): UI state which is independent of an active scenario (menu state, debug options, attributes, etc.)
 - `Controller`
 - `Controller.*`
 - `Editor.*`
