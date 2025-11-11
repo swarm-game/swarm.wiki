@@ -79,7 +79,7 @@ This is a quick-overview table of entities - click the name for detailed descrip
 | `k`  | [key](#key)                                                   |                                        |                               | :heavy_check_mark:            |
 | `K`  | [keyboard](#keyboard)                                         | key, installkeyhandler                 |                               | :heavy_check_mark:            |
 | `λ`  | [lambda](#lambda)                                             | lambda                                 | Growable                      | :heavy_check_mark:            |
-| `O`  | [lens](#lens)                                                 |                                        |                               | :heavy_check_mark:            |
+| `O`  | [lens](#lens)                                                 | ignite                                 |                               | :heavy_check_mark:            |
 | `Ж`  | [life support system](#life-support-system)                   |                                        |                               | :heavy_check_mark:            |
 | `t`  | [linotype](#linotype)                                         | format                                 |                               | :heavy_check_mark:            |
 | `o`  | [lodestone](#lodestone)                                       | not                                    |                               | :heavy_check_mark:            |
@@ -958,9 +958,12 @@ defines the function `thrice` which repeats a command three times.
 
  - Char: `O`
  - Properties: Pickable
+ - Capabilities: ignite
 
 
 A polished, rounded piece of glass, capable of focusing rays of light.
+
+Focusing the sun's rays can set things on fire via `ignite : Dir -> Cmd Unit`.
 
 
 ## life support system
@@ -1243,7 +1246,7 @@ This will make robot A very sad and it will crash.
 To prevent this situation, robot A can wrap the commands in `atomic`, like so:
 
 ```
-atomic (b <- ishere "rock"; if b {grab; pure ()} {})
+atomic {b <- ishere "rock"; if b {grab; pure ()} {}}
 ```
 
 
@@ -1466,7 +1469,7 @@ A typewriter is used to inscribe symbols on `paper`, thus reifying pure, platoni
 
 A device for reading and writing data on circular platters made of a soft plastic material.  The stylus must be made of a hard and durable material, with a special tip that relies on quantum effects to extract high-density information.
 
-Also allows manipulating composite values consisting of a collection of named fields.  For example, `[x = 2, y = "hi"]` is a value of type `[x : Int, y : Text]`.  Individual fields can be projected using dot notation.  For example, `let r = [x = 2, y = "hi"] in r.x` has the value `2`.  The order of the fields does not matter.
+Also allows manipulating composite values consisting of a collection of named fields.  For example, `[x = 2, y = "hi"]` is a value of type `[x : Int, y : Text]`.  Individual fields can be projected using dot notation.  For example, `let r = [y = "hi", x = 2] in r.x` has the value `2`.  The order of the fields does not matter.
 
 
 ## wall
@@ -1560,3 +1563,4 @@ Example:
 ```
 make "log"
 ```
+
