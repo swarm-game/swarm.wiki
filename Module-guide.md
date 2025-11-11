@@ -174,9 +174,9 @@ This package implements the textual user interface (TUI) for the game.  All modu
     - [`UI.*`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/UI.hs): UI state which is independent of an active scenario (menu state, debug options, attributes, etc.)
 - `Controller`
 - `Controller.*`
-- `Editor.*`
-- `Inventory.*`
-- `Launch.*``
+- [`Editor.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Editor): world editor.
+- [`Inventory.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Inventory): inventory sorting.
+- [`Launch.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Launch): Scenario launch dialog.
 - `View`
 - `View.*`
 
