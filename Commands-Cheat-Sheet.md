@@ -73,8 +73,8 @@ If you notice this page is out-of-date, instead of editing it, you can help by r
 | [`print`](#Print)                         | `Text -> Text -> Cmd Text`                                         | print             | Print text onto an entity.                                                                     |
 | [`erase`](#Erase)                         | `Text -> Cmd Text`                                                 | erase             | Erase an entity.                                                                               |
 | [`swap`](#Swap)                           | `Text -> Cmd Text`                                                 | swap              | Swap placed entity with one in inventory.                                                      |
-| [`atomic`](#Atomic)                       | `∀ a. Cmd a -> Cmd a`                                              | atomic            | Execute a block of commands atomically.                                                        |
-| [`instant`](#Instant)                     | `∀ a. Cmd a -> Cmd a`                                              | god               | Execute a block of commands instantly.                                                         |
+| [`atomic`](#Atomic)                       | `∀ a. {Cmd a} -> Cmd a`                                            | atomic            | Execute a block of commands atomically.                                                        |
+| [`instant`](#Instant)                     | `∀ a. {Cmd a} -> Cmd a`                                            | god               | Execute a block of commands instantly.                                                         |
 | [`installkeyhandler`](#InstallKeyHandler) | `Text -> (Key -> Cmd Unit) -> Cmd Unit`                            | installkeyhandler | Install a keyboard input handler.                                                              |
 | [`teleport`](#Teleport)                   | `Actor -> (Int * Int) -> Cmd Unit`                                 | teleport          | Teleport a robot to the given location.                                                        |
 | [`warp`](#Warp)                           | `Actor -> (Text * (Int * Int)) -> Cmd Unit`                        | warp              | Relocate a robot to the given cosmic location.                                                 |
@@ -82,6 +82,7 @@ If you notice this page is out-of-date, instead of editing it, you can help by r
 | [`robotnamed`](#RobotNamed)               | `Text -> Cmd Actor`                                                | god               | Find an actor by name.                                                                         |
 | [`robotnumbered`](#RobotNumbered)         | `Int -> Cmd Actor`                                                 | god               | Find an actor by number.                                                                       |
 | [`knows`](#Knows)                         | `Text -> Cmd Bool`                                                 |                   | Check if the robot knows about an entity.                                                      |
+| [`destroy`](#Destroy)                     | `Actor -> Cmd Unit`                                                | god               | Destroy another robot.                                                                         |
 
 
 # Builtin functions
@@ -680,7 +681,7 @@ Has a max range of 256 units.
 
 Interrupt `wait` upon location changes.
 
-Place seismic detectors to alert upon entity changes to the specified location.
+Place seismic detectors to alert upon changes to the specified location.
 Supply a direction, as with the `scan` command, to specify a nearby location.
 Can be invoked more than once until the next `wait` command, at which time the only the registered locations that are currently nearby are preserved.
 Any change to entities at the monitored locations will cause the robot to wake up before the `wait` timeout.
@@ -882,7 +883,7 @@ Use this to avoid race conditions where more robots grab, scan or place in one l
 ## Atomic
 
 - syntax: `atomic`
-- type: `∀ a. Cmd a -> Cmd a`
+- type: `∀ a. {Cmd a} -> Cmd a`
 - required capabilities: atomic
 
 Execute a block of commands atomically.
@@ -894,7 +895,7 @@ When executing `atomic c`, a robot will not be interrupted, that is, no other ro
 ## Instant
 
 - syntax: `instant`
-- type: `∀ a. Cmd a -> Cmd a`
+- type: `∀ a. {Cmd a} -> Cmd a`
 - required capabilities: god
 
 Execute a block of commands instantly.
@@ -968,6 +969,15 @@ Find an actor by number.
 
 
 Check if the robot knows about an entity.
+
+
+## Destroy
+
+- syntax: `destroy`
+- type: `Actor -> Cmd Unit`
+- required capabilities: god
+
+Destroy another robot.
 
 
 ## Waypoints
@@ -1346,3 +1356,5 @@ Apply the function on the left to the value on the right.
 This operator is useful to avoid nesting parentheses.
 For example:
 `f $ g $ h x = f (g (h x))`
+
+
