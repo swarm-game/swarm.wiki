@@ -1,6 +1,6 @@
 The Swarm codebase has gotten large enough to be quite intimidating at first glance (currently, as of October 2025, 36K SLOC across 224 modules).  This page contains a (work-in-progress) guide to help orient developers to the codebase.
 
-[This should probably be somehow incorporated into the code itself: this wiki page is likely to get quickly out of date.  For example, perhaps we could focus on making the built Haddock documentation into a useful way to navigate the codebase.]
+[This should probably be somehow incorporated into the code itself: this wiki page is likely to get quickly out of date.  For example, perhaps we could focus on making the built Haddock documentation into a useful way to navigate the codebase.  See https://github.com/swarm-game/swarm/issues/2657 .]
 
 To help with organization and enforce modularity, the codebase is first broken into a number of sublibraries, listed below.  Click on a sublibrary to jump to the section outlining its contents.
 
