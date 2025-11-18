@@ -172,15 +172,15 @@ This package implements the textual user interface (TUI) for the game.  All modu
     - [`ViewChunk`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/ViewChunk.hs): "view chunks", i.e. 2^k x 2^k sections of the world which are individually cached for world drawing.
     - [`WebCommand`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/WebCommand.hs): types to represent commands sent from web API handlers to the Controller, and responses.
     - [`UI.*`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Model/UI.hs): UI state which is independent of an active scenario (menu state, debug options, attributes, etc.)
-- `Controller`
-    - `SaveScenario`
-    - `UpdateUI`
-    - `Util`
-    - `EventHandlers.*`
+- [`Controller`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Controller.hs): main entry point for handling UI events.
+    - [`SaveScenario`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Controller/SaveScenario.hs): utility functions for saving scenario metadata (completion status, achievements, etc.)
+    - [`UpdateUI`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Controller/UpdateUI.hs): logic for deciding what parts of the TUI to redraw each frame.
+    - [`Util`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Controller/Util.hs): various shared utilities
+    - [`EventHandlers.*`](https://github.com/swarm-game/swarm/blob/main/src/swarm-tui/Swarm/TUI/Controller/EventHandlers.hs): all rebindable UI events + their handling code
 - [`Editor.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Editor): world editor.
 - [`Inventory.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Inventory): inventory sorting.
 - [`Launch.*`](https://github.com/swarm-game/swarm/tree/main/src/swarm-tui/Swarm/TUI/Launch): Scenario launch dialog.
-- `View.*`: 
+- [`View.*`]: drawing the TUI. 
 
 ## `swarm-web`
 
