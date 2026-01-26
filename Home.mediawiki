@@ -6,6 +6,7 @@ To be notified of edits to the wiki, you can subscribe to https://github.com/swa
 
 * [[Frequently Asked Questions, Tips and Tricks]]
 * [[Terminal settings]]
+* [[Updating from run to import]]
 * Cheat sheets
 ** [[Commands cheat sheet|Commands]]
 ** [[Capabilities cheat sheet|Capabilities]]
